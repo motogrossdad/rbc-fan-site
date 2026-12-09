@@ -9,16 +9,18 @@
 <link rel="preconnect" href="https://api.convious.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
 <style>
-:root{--g:#14532d;--g2:#1f6f43;--g-soft:#e7f2ec;--ink:#1c1c1c;--mute:#5d625f;--line:#e3e8e5;--bg:#f5f7f6;--warn:#fff4e5;--warn-ink:#6b4300}
+:root{--g:#14532d;--g2:#1f6f43;--g-soft:#e7f2ec;--ink:#1c1c1c;--mute:#5d625f;--line:#e3e8e5;--bg:#f5f7f6;--warn:#fff4e5;--warn-ink:#6b4300;--sim:#5b3cc4;--sim-soft:#efeafd}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:default}
 :focus-visible{outline:3px solid #f2b705;outline-offset:2px}
-.proto{background:#1c1c1c;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+.proto{background:#1c1c1c;color:#fff;font-size:13px;text-align:center;padding:8px 14px;line-height:1.5}
+.proto .sim{vertical-align:1px}
 header{background:var(--g);color:#fff}
 .hwrap{max-width:1120px;margin:0 auto;padding:18px 20px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.storeb{font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px;background:#f2b705;color:#1c1c1c;border:0}
 .steps{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 .steps span{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#d8ebe0}
 .steps span.on{background:#fff;color:var(--g);font-weight:700}
@@ -26,25 +28,29 @@ main{max-width:1120px;margin:0 auto;padding:24px 20px 120px;display:flex;flex-wr
 .col{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px}
 aside{flex:1 1 300px;position:sticky;top:16px}
 h1{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.15;margin:0;letter-spacing:-.01em}
-h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--g);margin:10px 0 0}
-.sub{color:var(--mute);font-size:15px;margin:4px 0 0}
+h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--g);margin:10px 0 0;display:flex;gap:8px;align-items:center}
+.sub{color:var(--mute);font-size:15px;margin:4px 0 0;line-height:1.5}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.card.simc{border-color:#d9cff7}
+.sim{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:none;border-radius:999px;padding:3px 8px;background:var(--sim-soft);color:var(--sim);white-space:nowrap}
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .cal-head strong{font-size:16px}
 .navb{width:40px;height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--g)}
 .navb:disabled{opacity:.35}
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wd{font-size:12px;color:var(--mute);text-align:center;padding:4px 0}
-.day{min-height:62px;border-radius:12px;border:1px solid transparent;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;font-size:15px;font-weight:600;color:var(--ink)}
+.day{min-height:62px;border-radius:12px;border:1px solid transparent;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;font-size:15px;font-weight:600;color:var(--ink);position:relative}
 .day small{font-size:11px;font-weight:500;color:var(--mute);text-align:center;line-height:1.2}
 .day.open{background:var(--g-soft)}
 .day.open:hover{border-color:var(--g2)}
 .day.closed{background:#f0f0f0;color:#777}
 .day.past{color:#bbb;background:transparent}
 .day.sel{background:var(--g);color:#fff}.day.sel small{color:#cfe8da}
+.day .dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:4px;background:#f2b705}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 .why{background:var(--warn);color:var(--warn-ink);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5}
+.ok{background:var(--g-soft);color:var(--g);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.5}
 .prod{display:flex;flex-direction:column;gap:12px}
 .prod-top{display:flex;gap:14px;align-items:flex-start}
 .thumb{width:72px;height:72px;border-radius:14px;object-fit:cover;background:var(--g-soft);flex:none}
@@ -56,33 +62,41 @@ h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--g);m
 .chip{min-height:44px;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;border:1px solid #c7d5cd;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.15}
 .chip small{font-size:11px;font-weight:500;color:var(--mute)}
 .chip.on{background:var(--g);border-color:var(--g);color:#fff}.chip.on small{color:#cfe8da}
-.chip.full{background:#f1f1f1;color:#888;border-color:#e3e3e3;text-decoration:line-through}
-.chip.full small{text-decoration:none}
+.chip.full{background:#f1f1f1;color:#888;border-color:#e3e3e3}
+.chip.full b{text-decoration:line-through;font-weight:600}
 .row{display:flex;align-items:center;gap:12px;padding-top:10px;border-top:1px solid #eef2ef}
 .row .nm{flex:1 1 auto;font-size:15px;font-weight:600}
 .row .nm small{display:block;font-weight:500;color:var(--mute);font-size:13px}
-.step{width:40px;height:40px;border-radius:20px;border:1px solid #c7d5cd;background:#fff;color:var(--g);font-size:20px;line-height:1}
+.step{width:40px;height:40px;border-radius:20px;border:1px solid #c7d5cd;background:#fff;color:var(--g);font-size:20px;line-height:1;flex:none}
 .step:disabled{color:#c4c4c4;border-color:#ececec}
 .qty{width:22px;text-align:center;font-weight:700}
-.note{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);line-height:1.5}
+.opt{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#fafbfa;border:1px solid #eef2ef}
+.opt legend{font-size:14px;font-weight:700;padding:0;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.opt label{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--g)}
+.opt label span{margin-left:auto;color:var(--mute)}
 .off{background:#f3f3f3;border-color:#e8e8e8}
 .off h3{color:#666}
 .tag{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .tag.few{background:#fff1d6;color:#7a4b00}
 .tag.no{background:#e9e9e9;color:#555}
-.linkb{background:none;border:0;color:var(--g);font-weight:700;padding:0;font-size:14px;text-decoration:underline}
+.linkb{background:none;border:0;color:var(--g);font-weight:700;padding:0;font-size:inherit;text-decoration:underline}
 .sum{display:flex;flex-direction:column;gap:10px}
 .sum h3{margin:0;font-size:17px}
+.dhead{font-size:13px;font-weight:700;color:var(--g);margin-top:4px}
 .line{display:flex;justify-content:space-between;gap:12px;font-size:14px}
 .line span:first-child{color:#333}
-.line.fee span{color:var(--mute)}
+.line.minus span{color:var(--g)}
 .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;border-top:1px solid var(--line);padding-top:12px}
 .cta{width:100%;min-height:52px;border-radius:26px;border:0;background:var(--g);color:#fff;font-size:16px;font-weight:700}
 .cta:disabled{background:#a9bdb1}
-.ghost{width:100%;min-height:48px;border-radius:24px;border:1px solid #c7d5cd;background:#fff;color:var(--g);font-size:15px;font-weight:600}
+.ghost{min-height:48px;border-radius:24px;border:1px solid #c7d5cd;background:#fff;color:var(--g);font-size:15px;font-weight:600;padding:0 18px}
 .empty{font-size:14px;color:var(--mute)}
 .field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
 .field input{height:48px;border-radius:12px;border:1px solid #c7d5cd;padding:0 14px;font-size:15px;font-family:inherit}
+.inl{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.inl .field{flex:1 1 200px}
 .pay{display:flex;gap:12px;align-items:center;font-size:15px;cursor:pointer}
 .pay input{width:20px;height:20px;accent-color:var(--g)}
 .bar{display:none}
@@ -90,6 +104,11 @@ h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--g);m
 @keyframes sh{to{background-position:-200% 0}}
 .done{text-align:center;padding:36px 22px;display:flex;flex-direction:column;gap:14px;align-items:center}
 .tick{width:64px;height:64px;border-radius:32px;background:var(--g-soft);display:flex;align-items:center;justify-content:center;color:var(--g)}
+.comp{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#fafbfa;border:1px solid #eef2ef}
+.comp b{font-size:14px}
+details.plan{font-size:14px;line-height:1.6}
+details.plan summary{cursor:pointer;font-weight:700;color:var(--g)}
+details.plan ul{margin:8px 0 0;padding-left:18px}
 @media (max-width:860px){
   aside{position:static;flex-basis:100%}
   aside .sum-card{display:none}
@@ -104,24 +123,41 @@ h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--g);m
 </style>
 </head>
 <body>
-<div class="proto" role="note">Prototype of a new booking flow. Live times and prices, but no order is placed and nothing is charged.</div>
-<header><div class="hwrap"><div class="brand">Birds Park</div><nav class="steps" aria-label="Booking steps" id="steps"></nav></div></header>
+<div class="proto" role="note">Prototype of a new booking flow. Times, places and prices are live; parts tagged <span class="sim">Simulated</span> show features still being built, with example data. No order is placed and nothing is charged.</div>
+<header><div class="hwrap"><div class="brand">Birds Park</div><span id="store"></span><nav class="steps" aria-label="Booking steps" id="steps"></nav></div></header>
 <main id="app"><div class="col"><div class="skel"></div><div class="skel"></div></div></main>
 <div class="bar" id="bar"></div>
 
 <script>
 const API = 'https://api.convious.com/api/v1', SLUG = 'birds_park_test';
 const COOKIE = 'proto' + Math.random().toString(36).slice(2, 10);
-// The shop as collections: a section per experience area, each holding products (a category = one product, its tickets = its variants).
 const COLLECTIONS = [
   { key: 'category.parrot_paradise' },
   { key: 'category.penguin_island' },
   { key: 'category.poney_ride' },
   { title: 'More to explore', keys: ['category.chouette_feeding', 'category.birds_of_prey', 'category.dangerous_snakes', 'category.butterflies', 'category.feed_the_hamster'] }
 ];
-const S = { step: 'date', month: null, day: null, why: null, slot: {}, qty: {}, ext: {}, pay: 'now', name: '', email: '', ref: '' };
+// ---------- simulated features (example data, matched to live products by name) ----------
+const SIM = {
+  options: {
+    'Lorikeet Landing': { title: 'Nectar cup', choices: [{ id: 'reg', name: 'Regular cup', add: 0 }, { id: 'lg', name: 'Large cup', add: 1.5 }] },
+    'Penguin Photo Session': { title: 'Your photos', choices: [{ id: 'dig', name: 'Digital photos', add: 0 }, { id: 'album', name: 'Digital photos and a printed album', add: 12 }] }
+  },
+  addon: { 'Penguin Feeding': { name: 'Bucket of fish', price: 3 } },
+  limit: { 'Chouette feeding': 6, 'Lorikeet Landing': 6 },
+  passCovers: ['Penguin Feeding', 'Lorikeet Landing'],
+  bundle: { name: 'Parrot Paradise Day', parts: ['Lorikeet Landing', 'Macaw Flight Show', 'Behind the Feathers'], off: 0.15 },
+  codes: {
+    'GIFT-LORIKEET': { kind: 'gift', covers: 'Lorikeet Landing', text: 'Gift voucher: one Lorikeet Landing ticket' },
+    'WINTER10': { kind: 'discount', pct: 10, text: 'WINTER10: 10% off tickets' }
+  },
+  groupCode: 'SCHOOL24',
+  group: [{ id: 'pupil', name: 'Pupil (4 to 16)', price: 6 }, { id: 'teacher', name: 'Teacher', price: 0 }],
+  cutoffMin: 30, moveFee: 2
+};
+const S = { step: 'date', month: null, day: null, why: null, slot: {}, qty: {}, opt: {}, addon: {}, bund: {}, bpick: {}, ext: {}, codes: [], codeMsg: '', pass: '', passMsg: '', store: 'public', gq: {}, gday: null, pay: 'now', name: '', email: '', order: null, moving: null, moveMsg: '' };
 let STR = {}, money = n => '£' + n.toFixed(2), SECTIONS = [], PRODUCTS = {}, AV = {}, CLOSED = {}, EARLIEST = null;
-const DAYDATA = {}, EXTRAS = {};
+const DAYDATA = {};
 
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -130,13 +166,16 @@ const fmt = (s, o) => parse(s).toLocaleDateString('en-GB', o);
 const long = s => fmt(s, { weekday: 'long', day: 'numeric', month: 'long' });
 const short = s => fmt(s, { weekday: 'short', day: 'numeric', month: 'short' });
 const hm = t => (t || '').slice(0, 5);
+const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const strip = s => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const cms = k => { if (!k) return ''; const [ns, kk] = k.split(/\.(.+)/); return strip((STR[ns] || {})[kk] || ''); };
 const getJSON = async p => { const r = await fetch(API + p); if (!r.ok) throw new Error(r.status + ' ' + p.split('?')[0]); return r.json(); };
-const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
-const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const isFee = a => /booking ?fee|service ?fee|transaction|admin(istration)? fee/i.test(a.name);
+const simTag = '<span class="sim">Simulated</span>';
+const byName = n => Object.values(PRODUCTS).find(p => p.name === n);
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 
 async function lists(uuid) {
   const d = await getJSON(`/widget/${SLUG}/lists/${uuid ? uuid + '/' : ''}?position=BEFORE&time_period=${TODAY.slice(0, 7)}`).catch(() => ({}));
@@ -146,14 +185,10 @@ async function lists(uuid) {
 async function boot() {
   try {
     const to = new Date(); to.setDate(to.getDate() + 75);
-    const [cfg, top, ead] = await Promise.all([
-      getJSON(`/accounts/${SLUG}/config/`), lists(null),
-      getJSON(`/accounts/${SLUG}/earliest_available_date/`).catch(() => ({}))
-    ]);
+    const [cfg, top, ead] = await Promise.all([getJSON(`/accounts/${SLUG}/config/`), lists(null), getJSON(`/accounts/${SLUG}/earliest_available_date/`).catch(() => ({}))]);
     STR = (cfg.strings && cfg.strings.en) || {};
     EARLIEST = ead.earliest_available_date || null;
-    const cur = cfg.currency || { code: 'GBP' };
-    const nf = new Intl.NumberFormat('en-GB', { style: 'currency', currency: cur.code });
+    const nf = new Intl.NumberFormat('en-GB', { style: 'currency', currency: (cfg.currency || {}).code || 'GBP' });
     money = n => nf.format(n);
     const byKey = {}; top.forEach(c => byKey[c.cms_key] = c);
     for (const col of COLLECTIONS) {
@@ -174,7 +209,6 @@ async function boot() {
       getJSON(`/cart/${SLUG}/closed_days/?date_from=${TODAY}&date_to=${iso(to)}&product_list_uuid=${id}`)
         .then(cd => { CLOSED[id] = new Set((cd.closed_days || []).map(x => typeof x === 'string' ? x : (x.date || ''))); }).catch(() => {});
     }));
-    // An experience with no open day in the coming weeks is left out, not shown as closed every day
     for (const id of Object.keys(PRODUCTS)) if (!Object.values(AV[id] || {}).some(v => v.available)) delete PRODUCTS[id];
     SECTIONS = SECTIONS.map(s => ({ ...s, ids: s.ids.filter(id => PRODUCTS[id]) })).filter(s => s.ids.length);
     const first = Object.values(AV).flatMap(a => Object.keys(a).filter(k => a[k].available)).sort()[0] || TODAY;
@@ -193,8 +227,8 @@ function reasonFor(id, d) {
   return 'Not available on this day';
 }
 const nextOpen = (id, d) => Object.keys(AV[id] || {}).sort().find(k => k > d && AV[id][k].available);
+const openDays = () => [...new Set(Object.values(AV).flatMap(a => Object.keys(a).filter(k => a[k].available)))].sort();
 
-// One day, one product: every time slot with its tickets, prices and places left.
 async function loadDay(id, d) {
   const k = id + '|' + d; if (DAYDATA[k]) return DAYDATA[k].p;
   let done; DAYDATA[k] = { state: 'loading', p: new Promise(r => done = r) };
@@ -204,85 +238,142 @@ async function loadDay(id, d) {
     const res = await Promise.all(ask.map(async s => {
       const ts = s.startTime ? `&time_slot_start=${hm(s.startTime)}${s.endTime ? '&time_slot_end=' + hm(s.endTime) : ''}` : '';
       const a = await getJSON(`/widget/${SLUG}/articles/?event_date=${d}&language=en&cookie=${COOKIE}&list=${id}${ts}&type=ARTICLES&include_rtp_price_from=1`);
-      const arts = (a.articles || []).map(x => ({ id: x.uuid, name: x.name, price: Number(x.price), min: x.min_tickets || 1, max: x.max_tickets || 10 })).filter(x => !isFee(x));
+      const arts = (a.articles || []).map(x => ({ id: x.uuid, name: x.name, price: Number(x.price), max: x.max_tickets || 10 })).filter(x => !isFee(x));
       const av = (a.availability || []).map(g => g.availability);
-      return { start: s.startTime ? hm(s.startTime) : null, end: s.endTime ? hm(s.endTime) : null, arts, left: av.length ? Math.min(...av) : null };
+      const start = s.startTime ? hm(s.startTime) : null;
+      const cut = start && d === TODAY && mins(start) - SIM.cutoffMin <= nowMin();
+      return { start, end: s.endTime ? hm(s.endTime) : null, arts, left: av.length ? Math.min(...av) : null, cut };
     }));
     DAYDATA[k] = { state: 'ok', slots: res };
-    if (!S.slot[k]) { const f = res.find(s => s.left !== 0 && s.arts.length); if (f) S.slot[k] = f.start || 'all'; }
+    if (!S.slot[k]) { const f = res.find(s => s.left !== 0 && s.arts.length && !s.cut); if (f) S.slot[k] = f.start || 'all'; }
   } catch (e) { DAYDATA[k] = { state: 'error' }; }
   done(); render();
 }
-async function loadExtras(d) {
-  if (EXTRAS[d]) return;
-  EXTRAS[d] = { state: 'loading', arts: [], fee: null };
-  const ids = [...new Set(Object.keys(S.qty).filter(k => S.qty[k] > 0).map(k => k.split('|')[0]))];
-  const all = await Promise.all(ids.map(id => getJSON(`/widget/${SLUG}/articles/?event_date=${d}&language=en&cookie=${COOKIE}&list=${id}&type=UPSELL`).catch(() => ({}))));
-  const seen = {}, arts = [];
-  let fee = null;
-  all.flatMap(a => a.articles || []).forEach(x => {
-    const it = { id: x.uuid, name: x.name, price: Number(x.price), max: x.max_tickets || 10 };
-    if (isFee(it)) { if (it.price > 0) fee = fee || it; return; }
-    if (!seen[it.id] && it.price > 0) { seen[it.id] = 1; arts.push(it); }
-  });
-  EXTRAS[d] = { state: 'ok', arts: arts.slice(0, 4), fee };
-  render();
-}
+const slotUsable = s => s.left !== 0 && s.arts.length && !s.cut;
 
-// Basket: a line per product, time and ticket
+// ---------- basket ----------
+// Lines carry their own date, so one basket can hold several days.
 function basket() {
   const lines = [];
+  const giftLeft = {}, passLeft = {};
+  S.codes.forEach(c => { const x = SIM.codes[c]; if (x.kind === 'gift') giftLeft[x.covers] = (giftLeft[x.covers] || 0) + 1; });
+  if (S.pass) SIM.passCovers.forEach(n => passLeft[n] = 1);
   for (const key in S.qty) {
     const q = S.qty[key]; if (!q) continue;
     const [id, d, slot, art] = key.split('|');
     const dd = DAYDATA[id + '|' + d]; if (!dd || dd.state !== 'ok') continue;
     const sl = dd.slots.find(s => (s.start || 'all') === slot); const a = sl && sl.arts.find(x => x.id === art); if (!a) continue;
-    lines.push({ key, label: `${q} × ${a.name}`, sub: PRODUCTS[id].name + (sl.start ? ' · ' + sl.start : ''), amount: a.price * q, q, pid: id, start: sl.start, end: sl.end });
+    const p = PRODUCTS[id], o = SIM.options[p.name], ch = o && o.choices.find(c => c.id === (S.opt[key] || o.choices[0].id));
+    const unit = a.price + (ch ? ch.add : 0);
+    // a pass or voucher covers the ticket itself; upgrades like a large cup are still paid
+    let cov = 0; const by = [];
+    if (passLeft[p.name] && cov < q) { cov++; passLeft[p.name] = 0; by.push('your pass'); }
+    while (giftLeft[p.name] && cov < q) { cov++; giftLeft[p.name]--; by.push('gift voucher'); }
+    lines.push({ key, d, kind: 'ticket', label: `${q} × ${a.name}`, sub: p.name + (sl.start ? ' · ' + sl.start : '') + (ch ? ' · ' + ch.name : ''), amount: unit * q, q, pid: id, start: sl.start, end: sl.end, covered: cov * a.price, by: by.length ? 'Covered by ' + by.join(' and ') : '' });
+    const ad = SIM.addon[p.name], an = Math.min(S.addon[key] || 0, q);
+    if (ad && an) lines.push({ key: 'a' + key, d, kind: 'addon', label: `${an} × ${ad.name}`, sub: 'Joins your ' + p.name + (sl.start ? ' at ' + sl.start : ''), amount: ad.price * an, q: 0, sim: true });
   }
-  const ex = EXTRAS[S.day];
-  if (ex && ex.state === 'ok') ex.arts.forEach(a => { const q = S.ext[a.id] || 0; if (q) lines.push({ key: 'x' + a.id, label: `${q} × ${a.name}`, sub: 'Extra', amount: a.price * q, q }); });
-  const tickets = lines.filter(l => !l.key.startsWith('x')).reduce((n, l) => n + l.q, 0);
-  const fee = tickets && ex && ex.fee ? ex.fee.price : 0;
-  const total = lines.reduce((n, l) => n + l.amount, 0) + fee;
-  // Two experiences whose times overlap can't both be visited: warn before paying
-  const timed = lines.filter(l => l.start && l.end), clash = [];
-  timed.forEach((a, i) => timed.slice(i + 1).forEach(b => { if (a.pid !== b.pid && mins(a.start) < mins(b.end) && mins(b.start) < mins(a.end)) clash.push(`${PRODUCTS[a.pid].name} ${a.start}–${a.end} and ${PRODUCTS[b.pid].name} ${b.start}–${b.end} overlap.`); }));
-  return { lines, tickets, fee, total, clash };
+  for (const d in S.bund) {
+    const q = S.bund[d]; if (!q) continue;
+    const b = bundleOn(d); if (!b || b.state !== 'ok') continue;
+    lines.push({ key: 'b' + d, d, kind: 'bundle', label: `${q} × ${SIM.bundle.name}`, sub: b.parts.map(x => x.name + ' ' + (S.bpick[d + '|' + x.id] || '?')).join(' · '), amount: b.price * q, q, sim: true, times: b.parts.map(x => ({ pid: x.id, start: S.bpick[d + '|' + x.id], end: (x.slots.find(s => s.start === S.bpick[d + '|' + x.id]) || {}).end })) });
+  }
+  const tickets = lines.reduce((n, l) => n + l.q, 0);
+  const sub = lines.reduce((n, l) => n + l.amount, 0);
+  const coveredTotal = lines.reduce((n, l) => n + (l.covered || 0), 0);
+  const pct = S.codes.map(c => SIM.codes[c]).filter(x => x.kind === 'discount').reduce((n, x) => n + x.pct, 0);
+  const disc = pct ? Math.round((sub - coveredTotal) * pct) / 100 : 0;
+  const total = Math.max(0, sub - coveredTotal - disc);
+  const clash = [];
+  const timed = lines.flatMap(l => l.kind === 'ticket' && l.start && l.end ? [{ d: l.d, pid: l.pid, start: l.start, end: l.end }] : l.kind === 'bundle' ? l.times.filter(t => t.start && t.end).map(t => ({ d: l.d, ...t })) : []);
+  timed.forEach((a, i) => timed.slice(i + 1).forEach(b => { if (a.d === b.d && a.pid !== b.pid && mins(a.start) < mins(b.end) && mins(b.start) < mins(a.end)) clash.push(`${short(a.d)}: ${PRODUCTS[a.pid].name} ${a.start}–${a.end} and ${PRODUCTS[b.pid].name} ${b.start}–${b.end} overlap.`); }));
+  const dates = [...new Set(lines.map(l => l.d))].sort();
+  return { lines, tickets, sub, coveredTotal, disc, pct, total, clash: [...new Set(clash)], dates };
 }
-const setQ = (key, v) => { S.qty[key] = Math.max(0, v); delete EXTRAS[S.day]; render(); };
+function groupBasket() {
+  const pupils = S.gq.pupil || 0, teachers = S.gq.teacher || 0, free = Math.floor(pupils / 10);
+  const paidT = Math.max(0, teachers - free);
+  const lines = [];
+  if (pupils) lines.push({ label: `${pupils} × Pupil (4 to 16)`, amount: pupils * 6 });
+  if (teachers) lines.push({ label: `${teachers} × Teacher`, amount: paidT * 8, sub: free ? `${Math.min(free, teachers)} free (one per 10 pupils)` : 'One teacher free per 10 pupils' });
+  return { lines, total: lines.reduce((n, l) => n + l.amount, 0), pupils, teachers, ok: pupils >= 10 && teachers >= 1 && !!S.gday };
+}
+
+// ---------- bundle: one price, a time for each part, places from the live slots ----------
+function bundleOn(d) {
+  const parts = SIM.bundle.parts.map(byName);
+  if (parts.some(p => !p || !AV[p.id]?.[d]?.available)) return null;
+  const data = parts.map(p => DAYDATA[p.id + '|' + d]);
+  if (data.some(x => !x)) { parts.forEach(p => loadDay(p.id, d)); return { state: 'loading' }; }
+  if (data.some(x => x.state !== 'ok')) return { state: 'loading' };
+  const out = parts.map((p, i) => ({ id: p.id, name: p.name, slots: data[i].slots.filter(s => s.start), base: Math.min(...data[i].slots.flatMap(s => s.arts.map(a => a.price)).filter(x => x > 0)) }));
+  // first pick: times that don't overlap each other (longest part first)
+  const taken = out.map(x => { const s = x.slots.find(y => y.start === S.bpick[d + '|' + x.id]); return s && s.end ? [mins(s.start), mins(s.end)] : null; }).filter(Boolean);
+  [...out].sort((a, b) => Math.max(0, ...b.slots.map(s => s.end ? mins(s.end) - mins(s.start) : 0)) - Math.max(0, ...a.slots.map(s => s.end ? mins(s.end) - mins(s.start) : 0))).forEach(x => {
+    const k = d + '|' + x.id; if (S.bpick[k]) return;
+    const fits = s => !s.end || taken.every(([a1, b1]) => mins(s.end) <= a1 || mins(s.start) >= b1);
+    const f = x.slots.find(s => slotUsable(s) && fits(s)) || x.slots.find(slotUsable);
+    if (f) { S.bpick[k] = f.start; if (f.end) taken.push([mins(f.start), mins(f.end)]); }
+  });
+  const full = out.reduce((n, x) => n + x.base, 0);
+  return { state: 'ok', parts: out, full, price: Math.round(full * (1 - SIM.bundle.off) * 2) / 2 };
+}
 
 // ---------- screens ----------
 function stepsNav() {
-  const names = [['date', 'Date'], ['choose', 'Experiences'], ['basket', 'Basket'], ['details', 'Details']];
+  const names = S.store === 'groups' ? [['date', 'Groups'], ['details', 'Details']] : [['date', 'Date'], ['choose', 'Experiences'], ['basket', 'Basket'], ['details', 'Details']];
   const i = names.findIndex(n => n[0] === S.step);
-  document.getElementById('steps').innerHTML = names.map((n, j) => `<span class="${j === i ? 'on' : ''}" ${j === i ? 'aria-current="step"' : ''}>${j + 1} ${n[1]}</span>`).join('');
+  document.getElementById('steps').innerHTML = S.step === 'done' ? '' : names.map((n, j) => `<span class="${j === i ? 'on' : ''}" ${j === i ? 'aria-current="step"' : ''}>${j + 1} ${n[1]}</span>`).join('');
+  document.getElementById('store').innerHTML = S.store === 'groups' ? `<button class="storeb" data-act="leavegroups">School &amp; groups shop · leave</button>` : '';
 }
 
-function calendar() {
+function calendar(act, selDay) {
   const [y, m] = S.month.split('-').map(Number);
   const first = new Date(y, m - 1, 1), lead = (first.getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
   const thisMonth = TODAY.slice(0, 7), lastMonth = iso(new Date(new Date().setDate(new Date().getDate() + 75))).slice(0, 7);
+  const inBasket = new Set(basket().dates);
   let cells = '';
   for (let i = 0; i < lead; i++) cells += '<span></span>';
   for (let n = 1; n <= days; n++) {
     const d = `${S.month}-${String(n).padStart(2, '0')}`, open = openOn(d).length, past = d < TODAY;
-    const cls = past ? 'past' : d === S.day ? 'sel' : open ? 'open' : 'closed';
-    const sub = past ? '' : open ? `${open} to book` : 'Closed';
-    cells += `<button class="day ${cls}" data-act="day" data-v="${d}" ${past ? 'disabled' : ''} aria-label="${long(d)}${past ? '' : ', ' + sub}">${n}<small>${sub}</small></button>`;
+    const cls = past ? 'past' : d === selDay ? 'sel' : open ? 'open' : 'closed';
+    const sub = past ? '' : open ? (act === 'gday' ? 'Open' : `${open} to book`) : 'Closed';
+    cells += `<button class="day ${cls}" data-act="${act}" data-v="${d}" ${past ? 'disabled' : ''} aria-label="${long(d)}${past ? '' : ', ' + sub}${inBasket.has(d) ? ', in your basket' : ''}">${inBasket.has(d) && act === 'day' ? '<i class="dot" aria-hidden="true"></i>' : ''}${n}<small>${sub}</small></button>`;
   }
   const title = first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
   return `<div class="card"><div class="cal-head"><button class="navb" data-act="month" data-v="-1" aria-label="Previous month" ${S.month <= thisMonth ? 'disabled' : ''}>‹</button><strong>${title}</strong><button class="navb" data-act="month" data-v="1" aria-label="Next month" ${S.month >= lastMonth ? 'disabled' : ''}>›</button></div>
   <div class="grid7">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<span class="wd">${w}</span>`).join('')}${cells}</div>
-  <div class="legend"><span><i style="background:var(--g-soft)"></i>Open, with the number of experiences you can book</span><span><i style="background:#f0f0f0"></i>Nothing to book</span></div></div>`;
+  <div class="legend"><span><i style="background:var(--g-soft)"></i>Open</span><span><i style="background:#f0f0f0"></i>Nothing to book</span>${act === 'day' ? '<span><i style="background:#f2b705;border-radius:6px"></i>Already in your basket</span>' : ''}</div></div>`;
+}
+
+function passBox() {
+  return `<div class="card simc" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>Have an annual pass?</strong>${simTag}</div>
+  ${S.pass ? `<div class="ok">Pass ${esc(S.pass)} added. Penguin Feeding and Lorikeet Landing are included: book a time and one ticket of each is covered. <button class="linkb" data-act="passoff">Remove</button></div>`
+  : `<div class="note">Pass holders book a time slot for included experiences at no extra cost.</div><div class="inl"><label class="field">Pass number<input id="passin" placeholder="For example PASS-2041"></label><button class="ghost" data-act="pass">Add pass</button></div>${S.passMsg ? `<div class="why">${esc(S.passMsg)}</div>` : ''}`}</div>`;
 }
 
 function screenDate() {
+  if (S.store === 'groups') return screenGroups();
   let why = '';
   if (S.why) {
     const n = Object.keys(PRODUCTS).map(id => nextOpen(id, S.why)).filter(Boolean).sort()[0];
     why = `<div class="why" role="status"><strong>${long(S.why)}: nothing can be booked online.</strong><br>${esc(reasonFor(Object.keys(PRODUCTS)[0], S.why))} for every experience.${n ? ` The next day with something to book is <button class="linkb" data-act="day" data-v="${n}">${long(n)}</button>.` : ''}</div>`;
   }
-  return `<div class="col"><div><h1>When are you visiting?</h1><p class="sub">Pick a day to see every experience, time and price for it.</p></div>${calendar()}${why}</div>`;
+  const b = basket();
+  return `<div class="col"><div><h1>When are you visiting?</h1><p class="sub">Pick a day to see every experience, time and price for it.${b.dates.length ? ' You can add more days to the same basket.' : ''}</p></div>${calendar('day', S.day)}${why}${passBox()}
+  <div class="card simc" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>Coming with a school or group?</strong>${simTag}</div>
+  <div class="note">Groups book in their own shop with group prices. Your access code is in the email from the park. Try ${SIM.groupCode}.</div>
+  <div class="inl"><label class="field">Access code<input id="grpin" placeholder="Access code"></label><button class="ghost" data-act="groups">Open the groups shop</button></div>${S.grpMsg ? `<div class="why">${esc(S.grpMsg)}</div>` : ''}</div></div>`;
+}
+
+function screenGroups() {
+  const g = groupBasket(), free = Math.floor((S.gq.pupil || 0) / 10);
+  const row = (id, name, price, note) => { const q = S.gq[id] || 0; return `<div class="row"><div class="nm">${name}<small>${note}</small></div><button class="step" data-act="gq" data-v="${id}" data-d="-1" aria-label="One fewer ${name}" ${q ? '' : 'disabled'}>−</button><span class="qty">${q}</span><button class="step" data-act="gq" data-v="${id}" data-d="1" aria-label="One more ${name}">+</button></div>`; };
+  return `<div class="col"><div><h1>School &amp; group visits ${simTag}</h1><p class="sub">This shop is only open with an access code. A group booking is kept apart from regular tickets${Object.values(S.qty).some(Boolean) ? ': your day basket is saved and waits for you' : ''}.</p></div>
+  ${calendar('gday', S.gday)}
+  <div class="card prod"><div class="prod-top"><div class="thumb" aria-hidden="true"></div><div><h3>School visit, full day</h3><p>Entry to the whole park for your group${S.gday ? ' on ' + long(S.gday) : ''}. At least 10 pupils.</p></div><div class="price">${money(6)}<small>per pupil</small></div></div>
+  ${row('pupil', 'Pupil (4 to 16)', 6, money(6))}${row('teacher', 'Teacher', 8, free ? `${free} free with ${S.gq.pupil} pupils, then ${money(8)}` : `One free per 10 pupils, then ${money(8)}`)}
+  ${(S.gq.pupil || 0) && S.gq.pupil < 10 ? `<div class="note">Add ${10 - S.gq.pupil} more pupil${10 - S.gq.pupil > 1 ? 's' : ''} to reach the group minimum of 10.</div>` : ''}${S.gq.pupil >= 10 && !(S.gq.teacher) ? '<div class="note">Every group needs at least one teacher.</div>' : ''}${!S.gday ? '<div class="note">Pick a day above.</div>' : ''}</div></div>`;
 }
 
 function productCard(id) {
@@ -296,81 +387,144 @@ function productCard(id) {
   if (!dd || dd.state === 'loading') { loadDay(id, d); return `<div class="skel" aria-label="Loading ${esc(p.name)}"></div>`; }
   if (dd.state === 'error') return `<div class="card prod"><div class="prod-top">${img}<div><h3>${esc(p.name)}</h3><p>Times could not load. Try again in a moment.</p></div></div></div>`;
   const prices = dd.slots.flatMap(s => s.arts.map(a => a.price)).filter(x => x > 0);
-  const from = prices.length ? Math.min(...prices) : 0;
+  const from = prices.length ? Math.min(...prices) : 0, varies = new Set(prices).size > 1;
   const timed = dd.slots.some(s => s.start);
   const cur = S.slot[k], sl = dd.slots.find(s => (s.start || 'all') === cur);
   const lefts = dd.slots.map(s => s.left).filter(x => x != null && x > 0);
   const few = lefts.length && Math.min(...lefts) <= 5;
+  const anyCut = dd.slots.some(s => s.cut);
   const chips = timed ? `<div class="chips" role="group" aria-label="Times">${dd.slots.map(s => {
-    const full = s.left === 0 || !s.arts.length, on = cur === s.start;
-    const lab = full ? 'Full' : s.left == null ? 'Open' : s.left <= 5 ? `${s.left} left` : `${s.left} places`;
-    return `<button class="chip ${on ? 'on' : ''} ${full ? 'full' : ''}" data-act="slot" data-v="${k}|${s.start}" ${full ? 'disabled' : ''} aria-pressed="${on}">${s.start}<small>${lab}</small></button>`;
-  }).join('')}</div>` : '';
+    const full = s.left === 0 || !s.arts.length, on = cur === s.start, off = full || s.cut;
+    const lab = s.cut ? 'Closed' : full ? 'Full' : s.left == null ? 'Open' : s.left <= 5 ? `${s.left} left` : `${s.left} places`;
+    const pr = varies && s.arts.length ? ' · ' + money(Math.min(...s.arts.map(a => a.price))) : '';
+    return `<button class="chip ${on ? 'on' : ''} ${off ? 'full' : ''}" data-act="slot" data-v="${k}|${s.start}" ${off ? 'disabled' : ''} aria-pressed="${on}"><b>${s.start}</b><small>${lab}${pr}</small></button>`;
+  }).join('')}</div>${anyCut ? `<div class="note">Online sales stop ${SIM.cutoffMin} minutes before each start. ${simTag}</div>` : ''}` : '';
+  const lim = SIM.limit[p.name];
   let rows = '';
   if (sl) {
     const used = sl.arts.reduce((n, a) => n + (S.qty[`${k}|${cur}|${a.id}`] || 0), 0);
-    const cap = sl.left == null ? 99 : sl.left;
+    const prodUsed = Object.keys(S.qty).filter(x => x.startsWith(k + '|')).reduce((n, x) => n + S.qty[x], 0);
+    const capN = sl.left == null ? 99 : sl.left;
     rows = sl.arts.map(a => {
       const key = `${k}|${cur}|${a.id}`, q = S.qty[key] || 0;
-      const maxed = q >= a.max || used >= cap;
+      const maxed = q >= a.max || used >= capN || (lim && prodUsed >= lim);
       return `<div class="row"><div class="nm">${esc(a.name)}<small>${a.price > 0 ? money(a.price) : 'Free'}</small></div>
       <button class="step" data-act="qty" data-v="${key}" data-d="-1" aria-label="One fewer ${esc(a.name)}" ${q ? '' : 'disabled'}>−</button><span class="qty" aria-live="polite">${q}</span>
       <button class="step" data-act="qty" data-v="${key}" data-d="1" aria-label="One more ${esc(a.name)}" ${maxed ? 'disabled' : ''}>+</button></div>`;
     }).join('');
-    if (sl.left != null && used >= cap) rows += `<div class="note">That's every place left at ${sl.start}.</div>`;
-  } else if (timed) rows = `<div class="note">Every time is full on this day.${nextOpen(id, d) ? ` Next available ${short(nextOpen(id, d))}.` : ''}</div>`;
+    if (sl.left != null && used >= capN) rows += `<div class="note">That's every place left at ${sl.start}.</div>`;
+    if (lim) rows += `<div class="note">Up to ${lim} per booking across all ticket types${prodUsed >= lim ? ' (reached)' : ''}. ${simTag}</div>`;
+    const o = SIM.options[p.name];
+    const selKeys = sl.arts.map(a => `${k}|${cur}|${a.id}`).filter(x => S.qty[x]);
+    if (o && selKeys.length) rows += selKeys.map(key => `<fieldset class="opt"><legend>${esc(o.title)} <span class="note" style="font-weight:500">required</span> ${simTag}</legend>${o.choices.map(c => `<label><input type="radio" name="o${esc(key)}" data-act="opt" data-k="${esc(key)}" value="${c.id}" ${(S.opt[key] || o.choices[0].id) === c.id ? 'checked' : ''}> ${esc(c.name)}<span>${c.add ? '+ ' + money(c.add) + ' each' : 'Included'}</span></label>`).join('')}</fieldset>`).join('');
+    const ad = SIM.addon[p.name];
+    if (ad && selKeys.length) rows += selKeys.map(key => { const q = S.qty[key], n = Math.min(S.addon[key] || 0, q); return `<div class="row"><div class="nm">${esc(ad.name)} ${simTag}<small>${money(ad.price)} · joins your ${sl.start || ''} feeding, one per ticket</small></div><button class="step" data-act="addon" data-v="${esc(key)}" data-d="-1" aria-label="One fewer ${esc(ad.name)}" ${n ? '' : 'disabled'}>−</button><span class="qty">${n}</span><button class="step" data-act="addon" data-v="${esc(key)}" data-d="1" aria-label="One more ${esc(ad.name)}" ${n >= q ? 'disabled' : ''}>+</button></div>`; }).join('');
+    if (S.pass && SIM.passCovers.includes(p.name)) rows += `<div class="ok">One ticket is covered by your pass. ${simTag}</div>`;
+  } else if (timed) rows = `<div class="note">No time left to book on this day.${nextOpen(id, d) ? ` Next available ${short(nextOpen(id, d))}.` : ''}</div>`;
   return `<div class="card prod"><div class="prod-top">${img}<div><h3>${esc(p.name)}</h3>${p.desc ? `<p>${esc(p.desc.slice(0, 160))}${p.desc.length > 160 ? '…' : ''}</p>` : ''}</div>
-  <div class="price">${from ? money(from) : 'Free'}<small>${from ? 'from' : ''}</small>${few ? '<div style="margin-top:6px"><span class="tag few">Few places</span></div>' : ''}</div></div>${chips}${rows}</div>`;
+  <div class="price">${from ? money(from) : 'Free'}<small>${from ? (varies ? 'from, price varies by time' : 'from') : ''}</small>${few ? '<div style="margin-top:6px"><span class="tag few">Few places</span></div>' : ''}</div></div>${chips}${rows}</div>`;
+}
+
+function bundleCard() {
+  const d = S.day, b = bundleOn(d);
+  if (!b) return '';
+  if (b.state === 'loading') return '<div class="skel"></div>';
+  const q = S.bund[d] || 0;
+  const parts = b.parts.map(x => `<div class="comp"><b>${esc(x.name)}</b><div class="chips" role="group" aria-label="${esc(x.name)} times">${x.slots.map(s => { const on = S.bpick[d + '|' + x.id] === s.start, off = !slotUsable(s); return `<button class="chip ${on ? 'on' : ''} ${off ? 'full' : ''}" data-act="bpick" data-v="${d}|${x.id}|${s.start}" ${off ? 'disabled' : ''} aria-pressed="${on}"><b>${s.start}</b><small>${s.cut ? 'Closed' : s.left === 0 ? 'Full' : s.left == null ? 'Open' : s.left + ' places'}</small></button>`; }).join('')}</div></div>`).join('');
+  return `<div class="card prod simc"><div class="prod-top"><div class="thumb" aria-hidden="true" style="background:var(--sim-soft)"></div><div><h3>${SIM.bundle.name} ${simTag}</h3><p>All three Parrot Paradise experiences in one ticket, ${Math.round(SIM.bundle.off * 100)}% less than booking them apart. Pick a time for each. Times and places are live.</p></div><div class="price">${money(b.price)}<small><s>${money(b.full)}</s></small></div></div>${parts}
+  <div class="row"><div class="nm">${SIM.bundle.name}<small>${money(b.price)} per person</small></div><button class="step" data-act="bund" data-d="-1" aria-label="One fewer bundle" ${q ? '' : 'disabled'}>−</button><span class="qty">${q}</span><button class="step" data-act="bund" data-d="1" aria-label="One more bundle">+</button></div></div>`;
 }
 
 function screenChoose() {
-  const body = SECTIONS.map(s => `<h2>${esc(s.title)}</h2>${s.ids.map(productCard).join('')}`).join('');
+  const body = SECTIONS.map((s, i) => `<h2>${esc(s.title)}</h2>${i === 0 ? bundleCard() : ''}${s.ids.map(productCard).join('')}`).join('');
   return `<div class="col"><div><h1>${long(S.day)}</h1><p class="sub">Everything you can book for this day. <button class="linkb" data-act="go" data-v="date">Change day</button></p></div>${body}</div>`;
 }
 
+function codeBox() {
+  return `<div class="card simc" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>Gift voucher or discount code</strong>${simTag}</div>
+  ${S.codes.map(c => `<div class="ok">${esc(SIM.codes[c].text)} <button class="linkb" data-act="uncode" data-v="${c}">Remove</button></div>`).join('')}
+  <div class="inl"><label class="field">Code<input id="codein" placeholder="Try GIFT-LORIKEET or WINTER10"></label><button class="ghost" data-act="code">Apply</button></div>${S.codeMsg ? `<div class="why">${esc(S.codeMsg)}</div>` : ''}</div>`;
+}
+
+function linesHtml(b, withDates = true) {
+  return b.dates.map(d => `${withDates ? `<div class="dhead">${long(d)}</div>` : ''}${b.lines.filter(l => l.d === d).map(l => `<div class="line"><span>${esc(l.label)}${l.sim ? ' ' + simTag : ''}<br><small class="note">${esc(l.sub)}</small>${l.by ? `<br><small class="note" style="color:var(--g)">${esc(l.by)}: −${money(l.covered)}</small>` : ''}</span><span>${money(l.amount)}</span></div>`).join('')}`).join('');
+}
+
 function screenBasket() {
-  loadExtras(S.day);
-  const ex = EXTRAS[S.day], b = basket();
-  const extras = !ex || ex.state === 'loading' ? '<div class="skel" style="height:80px"></div>' : ex.arts.length ? ex.arts.map(a => {
-    const q = S.ext[a.id] || 0;
-    return `<div class="row"><div class="nm">${esc(a.name)}<small>${money(a.price)}</small></div><button class="step" data-act="ext" data-v="${a.id}" data-d="-1" aria-label="One fewer ${esc(a.name)}" ${q ? '' : 'disabled'}>−</button><span class="qty">${q}</span><button class="step" data-act="ext" data-v="${a.id}" data-d="1" aria-label="One more ${esc(a.name)}" ${q >= a.max ? 'disabled' : ''}>+</button></div>`;
-  }).join('') : '<div class="note">No extras for these experiences.</div>';
-  return `<div class="col"><div><h1>Your basket</h1><p class="sub">${long(S.day)} · <button class="linkb" data-act="go" data-v="choose">Add more</button></p></div>
-  <div class="card sum">${b.lines.filter(l => !l.key.startsWith('x')).map(l => `<div class="line"><span>${esc(l.label)}<br><small class="note">${esc(l.sub)}</small></span><span>${money(l.amount)}</span></div>`).join('') || '<div class="empty">Nothing chosen yet.</div>'}</div>
+  const b = basket();
+  return `<div class="col"><div><h1>Your basket</h1><p class="sub"><button class="linkb" data-act="go" data-v="choose">Add more on ${short(S.day)}</button> · <button class="linkb" data-act="go" data-v="date">Add another day</button></p></div>
+  <div class="card sum">${linesHtml(b) || '<div class="empty">Nothing chosen yet.</div>'}</div>
   ${b.clash.length ? `<div class="why" role="status"><strong>Check your times</strong><br>${b.clash.map(esc).join('<br>')} You can change a time on the <button class="linkb" data-act="go" data-v="choose">experiences page</button>.</div>` : ''}
-  ${ex && ex.state === 'ok' && !ex.arts.length ? '' : `<h2>Make it a better day</h2><div class="card">${extras}</div>`}</div>`;
+  ${codeBox()}${S.pass ? '' : passBox()}</div>`;
 }
 
 function screenDetails() {
+  const g = S.store === 'groups';
   return `<div class="col"><div><h1>Almost there</h1><p class="sub">Where should we send your tickets?</p></div>
   <div class="card" style="display:flex;flex-direction:column;gap:14px">
-  <label class="field">Full name<input id="nm" autocomplete="name" value="${esc(S.name)}"></label>
+  <label class="field">${g ? 'School or group name' : 'Full name'}<input id="nm" autocomplete="${g ? 'organization' : 'name'}" value="${esc(S.name)}"></label>
   <label class="field">Email<input id="em" type="email" autocomplete="email" value="${esc(S.email)}"></label></div>
   <h2>How do you want to pay?</h2>
   <div class="card" style="display:flex;flex-direction:column;gap:14px">
   <label class="pay"><input type="radio" name="pay" data-act="pay" value="now" ${S.pay === 'now' ? 'checked' : ''}> Pay now, card or wallet</label>
-  <label class="pay"><input type="radio" name="pay" data-act="pay" value="venue" ${S.pay === 'venue' ? 'checked' : ''}> Pay at the park when you arrive</label></div>
-  <div class="card" style="display:flex;gap:10px"><label class="field" style="flex:1">Discount code<input placeholder="Optional" disabled title="Not active in this prototype"></label></div></div>`;
+  <label class="pay"><input type="radio" name="pay" data-act="pay" value="venue" ${S.pay === 'venue' ? 'checked' : ''}> Pay at the park when you arrive</label>
+  <div class="note">One way for the whole booking: lines covered by a pass or voucher sit beside either.</div></div></div>`;
 }
 
 function screenDone() {
-  const b = basket();
+  const o = S.order;
+  const moveBox = S.moving ? (() => {
+    const from = S.moving, opts = openDays().filter(d => d !== from && d > TODAY).slice(0, 8);
+    const soon = (parse(from) - parse(TODAY)) / 864e5 < 1;
+    return `<div class="card simc" style="text-align:left;width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:center"><strong>Move ${long(from)} to another day</strong>${simTag}</div>
+    ${soon ? `<div class="why">Visits can be moved up to 24 hours before. This one is too close.</div>` : `<div class="note">Your times stay the same where they exist on the new day. ${money(SIM.moveFee)} per move.</div><div class="chips">${opts.map(d => `<button class="chip" data-act="moveto" data-v="${d}"><b>${short(d)}</b></button>`).join('')}</div>`}
+    <button class="linkb" data-act="movecancel" style="align-self:flex-start">Keep my date</button></div>`;
+  })() : '';
   return `<div class="col"><div class="card done"><div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
-  <h1>See you on ${fmt(S.day, { weekday: 'long', day: 'numeric', month: 'long' })}</h1>
-  <p class="sub">This is where your confirmation would arrive${S.email ? ' at ' + esc(S.email) : ''}. In this prototype no order was placed and nothing was charged.</p>
-  <div class="card sum" style="width:100%;max-width:440px;text-align:left">${b.lines.map(l => `<div class="line"><span>${esc(l.label)}<br><small class="note">${esc(l.sub)}</small></span><span>${money(l.amount)}</span></div>`).join('')}${b.fee ? `<div class="line fee"><span>Booking fee</span><span>${money(b.fee)}</span></div>` : ''}<div class="tot"><span>${S.pay === 'venue' ? 'To pay at the park' : 'Total'}</span><span>${money(b.total)}</span></div></div>
-  <button class="ghost" style="max-width:440px" data-act="restart">Start again</button></div></div>`;
+  <h1>${o.group ? 'Your group visit is reserved' : 'See you ' + (o.dates.length > 1 ? 'soon' : 'on ' + long(o.dates[0]))}</h1>
+  <p class="sub">This is where your confirmation would arrive${o.email ? ' at ' + esc(o.email) : ''}. In this prototype no order was placed and nothing was charged.</p>
+  ${S.moveMsg ? `<div class="ok" style="max-width:520px">${esc(S.moveMsg)} ${simTag}</div>` : ''}
+  <div class="card sum" style="width:100%;max-width:520px;text-align:left">${o.html}<div class="tot"><span>${o.pay === 'venue' ? 'To pay at the park' : 'Paid'}</span><span>${money(o.total)}</span></div></div>
+  ${o.group ? '' : `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">${o.dates.map(d => `<button class="ghost" data-act="move" data-v="${d}">Change ${short(d)}</button>`).join('')}</div>`}${moveBox}
+  <button class="linkb" data-act="restart">Start a new booking</button></div>${planBox()}</div>`;
+}
+
+function planBox() {
+  return `<div class="card"><details class="plan"><summary>What this prototype shows</summary><ul>
+  <li>Live from the park's shop: open days, every experience, times, places left, prices.</li>
+  <li>Simulated with example data: the Parrot Paradise bundle with a time per part, ticket choices, the bucket of fish add-on, limits per booking, annual pass booking, gift voucher and discount codes, the school and groups shop, online sales stopping before a start time, moving your own date.</li>
+  <li>Not shown: memberships, partner card checks, several park locations in one order, payment itself.</li></ul></details></div>`;
 }
 
 function summary() {
+  if (S.store === 'groups') {
+    const g = groupBasket();
+    const card = `<div class="card sum sum-card"><h3>Your group ${simTag}</h3>${S.gday ? `<div class="note">${long(S.gday)}</div>` : ''}${g.lines.map(l => `<div class="line"><span>${esc(l.label)}${l.sub ? `<br><small class="note">${esc(l.sub)}</small>` : ''}</span><span>${money(l.amount)}</span></div>`).join('') || '<div class="empty">Pick a day and your group.</div>'}${g.lines.length ? `<div class="tot"><span>Total</span><span>${money(g.total)}</span></div>` : ''}${S.step === 'date' ? `<button class="cta" data-act="go" data-v="details" ${g.ok ? '' : 'disabled'}>Continue</button>` : `<button class="cta" data-act="place" ${detailsOk() ? '' : 'disabled'}>${S.pay === 'venue' ? 'Reserve' : 'Pay ' + money(g.total)}</button>`}</div>`;
+    const bar = `<div class="t"><small>${g.pupils + g.teachers} people</small><b>${money(g.total)}</b></div>${S.step === 'date' ? `<button class="cta" data-act="go" data-v="details" ${g.ok ? '' : 'disabled'}>Continue</button>` : `<button class="cta" data-act="place" ${detailsOk() ? '' : 'disabled'}>${S.pay === 'venue' ? 'Reserve' : 'Pay'}</button>`}`;
+    return { card, bar };
+  }
   const b = basket();
-  const next = { date: null, choose: 'basket', basket: 'details', details: 'done' }[S.step];
-  const label = { choose: 'Continue', basket: 'Continue', details: S.pay === 'venue' ? 'Reserve' : 'Pay ' + money(b.total) }[S.step];
-  const off = !b.tickets || (S.step === 'details' && !(S.name.trim() && /\S+@\S+\.\S+/.test(S.email)));
-  const list = b.lines.map(l => `<div class="line"><span>${esc(l.label)}<br><small class="note">${esc(l.sub)}</small></span><span>${money(l.amount)}</span></div>`).join('');
-  const card = `<div class="card sum sum-card"><h3>Your day</h3>${S.day ? `<div class="note">${long(S.day)}</div>` : ''}${list || '<div class="empty">Choose a day, then your experiences.</div>'}${b.fee ? `<div class="line fee"><span>Booking fee</span><span>${money(b.fee)}</span></div>` : ''}${b.tickets ? `<div class="tot"><span>Total</span><span>${money(b.total)}</span></div>` : ''}${next ? `<button class="cta" data-act="go" data-v="${next}" ${off ? 'disabled' : ''}>${label}</button>` : ''}</div>`;
-  const bar = next ? `<div class="t"><small>${b.tickets ? b.tickets + ' ticket' + (b.tickets > 1 ? 's' : '') + (b.fee ? ' · incl. booking fee' : '') : 'Nothing chosen yet'}</small><b>${money(b.total)}</b></div><button class="cta" data-act="go" data-v="${next}" ${off ? 'disabled' : ''}>${label}</button>` : '';
+  const next = { date: 'basket', choose: 'basket', basket: 'details' }[S.step];
+  const label = S.step === 'details' ? (S.pay === 'venue' ? 'Reserve' : b.total ? 'Pay ' + money(b.total) : 'Confirm') : S.step === 'date' ? 'Go to basket' : 'Continue';
+  const off = !b.tickets || (S.step === 'details' && !detailsOk());
+  const act = S.step === 'details' ? 'data-act="place"' : `data-act="go" data-v="${next}"`;
+  const extra = (b.coveredTotal ? `<div class="line minus"><span>Covered by pass or voucher</span><span>−${money(b.coveredTotal)}</span></div>` : '') + (b.disc ? `<div class="line minus"><span>Discount ${b.pct}%</span><span>−${money(b.disc)}</span></div>` : '');
+  const card = `<div class="card sum sum-card"><h3>Your ${b.dates.length > 1 ? 'days' : 'day'}</h3>${linesHtml(b) || '<div class="empty">Choose a day, then your experiences.</div>'}${extra}${b.tickets ? `<div class="tot"><span>Total</span><span>${money(b.total)}</span></div>` : ''}<button class="cta" ${act} ${off ? 'disabled' : ''}>${label}</button></div>`;
+  const bar = `<div class="t"><small>${b.tickets ? b.tickets + ' ticket' + (b.tickets > 1 ? 's' : '') + (b.dates.length > 1 ? ' · ' + b.dates.length + ' days' : '') : 'Nothing chosen yet'}</small><b>${money(b.total)}</b></div><button class="cta" ${act} ${off ? 'disabled' : ''}>${label}</button>`;
   return { card, bar };
+}
+const detailsOk = () => S.name.trim() && /\S+@\S+\.\S+/.test(S.email);
+
+function placeOrder() {
+  if (S.store === 'groups') {
+    const g = groupBasket();
+    S.order = { group: true, dates: [S.gday], html: `<div class="dhead">${long(S.gday)}</div>` + g.lines.map(l => `<div class="line"><span>${esc(l.label)}${l.sub ? `<br><small class="note">${esc(l.sub)}</small>` : ''}</span><span>${money(l.amount)}</span></div>`).join(''), total: g.total, pay: S.pay, email: S.email };
+  } else {
+    const b = basket();
+    const extra = (b.coveredTotal ? `<div class="line minus"><span>Covered by pass or voucher</span><span>−${money(b.coveredTotal)}</span></div>` : '') + (b.disc ? `<div class="line minus"><span>Discount ${b.pct}%</span><span>−${money(b.disc)}</span></div>` : '');
+    S.order = { group: false, dates: b.dates, html: linesHtml(b) + extra, total: b.total, pay: S.pay, email: S.email };
+  }
+  S.step = 'done'; S.moving = null; S.moveMsg = '';
 }
 
 function render() {
@@ -379,30 +533,68 @@ function render() {
   const app = document.getElementById('app');
   const focus = document.activeElement && document.activeElement.id;
   const main = { date: screenDate, choose: screenChoose, basket: screenBasket, details: screenDetails, done: screenDone }[S.step]();
-  const sm = S.step === 'date' || S.step === 'done' ? { card: '', bar: '' } : summary();
+  const showSum = S.step !== 'done' && (S.step !== 'date' || S.store === 'groups' || basket().tickets);
+  const sm = showSum ? summary() : { card: '', bar: '' };
   app.innerHTML = main + (sm.card ? `<aside>${sm.card}</aside>` : '');
   const bar = document.getElementById('bar'); bar.innerHTML = sm.bar; bar.style.visibility = sm.bar ? 'visible' : 'hidden';
-  if (focus) { const el = document.getElementById(focus); if (el) { el.focus(); const v = el.value; el.value = ''; el.value = v; } }
+  if (focus) { const el = document.getElementById(focus); if (el && el.tagName === 'INPUT') { el.focus(); const v = el.value; el.value = ''; el.value = v; } }
 }
 
+const val = id => (document.getElementById(id)?.value || '').trim();
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
-  const a = t.dataset.act, v = t.dataset.v;
-  if (a === 'day') { if (openOn(v).length) { S.day = v; S.why = null; S.step = 'choose'; scrollTo(0, 0); } else { S.why = v; } S.month = v.slice(0, 7); }
-  else if (a === 'month') { const [y, m] = S.month.split('-').map(Number); const d = new Date(y, m - 1 + Number(v), 1); S.month = iso(d).slice(0, 7); S.why = null; }
+  const a = t.dataset.act, v = t.dataset.v, dlt = Number(t.dataset.d);
+  if (a === 'day') { if (openOn(v).length) { S.day = v; S.why = null; S.step = 'choose'; scrollTo(0, 0); } else S.why = v; S.month = v.slice(0, 7); }
+  else if (a === 'gday') { if (openOn(v).length) S.gday = v; S.month = v.slice(0, 7); }
+  else if (a === 'month') { const [y, m] = S.month.split('-').map(Number); S.month = iso(new Date(y, m - 1 + Number(v), 1)).slice(0, 7); S.why = null; }
   else if (a === 'slot') { const i = v.lastIndexOf('|'); S.slot[v.slice(0, i)] = v.slice(i + 1); }
-  else if (a === 'qty') { setQ(v, (S.qty[v] || 0) + Number(t.dataset.d)); return; }
-  else if (a === 'ext') { S.ext[v] = Math.max(0, (S.ext[v] || 0) + Number(t.dataset.d)); }
+  else if (a === 'qty') S.qty[v] = Math.max(0, (S.qty[v] || 0) + dlt);
+  else if (a === 'addon') S.addon[v] = Math.max(0, (S.addon[v] || 0) + dlt);
+  else if (a === 'bund') S.bund[S.day] = Math.max(0, (S.bund[S.day] || 0) + dlt);
+  else if (a === 'bpick') { const [d, id, st] = v.split('|'); S.bpick[d + '|' + id] = st; }
+  else if (a === 'gq') S.gq[v] = Math.max(0, (S.gq[v] || 0) + dlt);
+  else if (a === 'pass') { const p = val('passin').toUpperCase(); if (/^PASS-\d{3,6}$/.test(p)) { S.pass = p; S.passMsg = ''; } else S.passMsg = 'That pass number was not found. Pass numbers look like PASS-2041.'; }
+  else if (a === 'passoff') S.pass = '';
+  else if (a === 'code') {
+    const c = val('codein').toUpperCase(), x = SIM.codes[c];
+    if (!x) S.codeMsg = 'This code is not valid.';
+    else if (S.codes.includes(c)) S.codeMsg = 'This code is already in your basket.';
+    else if (x.kind === 'gift' && !basket().lines.some(l => l.kind === 'ticket' && PRODUCTS[l.pid].name === x.covers)) S.codeMsg = `This voucher is for one ${x.covers} ticket. Add one to your basket, then apply it.`;
+    else { S.codes.push(c); S.codeMsg = ''; }
+  }
+  else if (a === 'uncode') S.codes = S.codes.filter(c => c !== v);
+  else if (a === 'groups') { if (val('grpin').toUpperCase() === SIM.groupCode) { S.store = 'groups'; S.grpMsg = ''; S.pay = 'venue'; } else S.grpMsg = 'This access code is not valid.'; }
+  else if (a === 'leavegroups') { S.store = 'public'; S.step = 'date'; S.pay = 'now'; }
   else if (a === 'go') { S.step = v; scrollTo(0, 0); }
-  else if (a === 'restart') { Object.assign(S, { step: 'date', day: null, why: null, slot: {}, qty: {}, ext: {}, name: '', email: '' }); scrollTo(0, 0); }
-  else if (a === 'pay') return;
+  else if (a === 'place') { placeOrder(); scrollTo(0, 0); }
+  else if (a === 'move') { S.moving = v; S.moveMsg = ''; }
+  else if (a === 'movecancel') S.moving = null;
+  else if (a === 'moveto') {
+    const from = S.moving, o = S.order;
+    o.dates = o.dates.map(d => d === from ? v : d).sort();
+    o.html = o.html.split(long(from)).join(long(v));
+    o.total += SIM.moveFee;
+    o.html += `<div class="line"><span>Date change fee ${simTag}</span><span>${money(SIM.moveFee)}</span></div>`;
+    S.moveMsg = `Moved from ${long(from)} to ${long(v)}. A new confirmation would be sent.`; S.moving = null;
+  }
+  else if (a === 'restart') { Object.assign(S, { step: 'date', day: null, why: null, slot: {}, qty: {}, opt: {}, addon: {}, bund: {}, bpick: {}, codes: [], codeMsg: '', name: '', email: '', order: null, store: 'public', gq: {}, gday: null, pay: 'now', moveMsg: '' }); scrollTo(0, 0); }
+  else if (a === 'pay' || a === 'opt') return;
   render();
 });
-document.addEventListener('change', e => { if (e.target.dataset.act === 'pay') { S.pay = e.target.value; render(); } });
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.act === 'pay') { S.pay = t.value; render(); }
+  if (t.dataset.act === 'opt') { S.opt[t.dataset.k] = t.value; render(); }
+});
 document.addEventListener('input', e => {
   if (e.target.id === 'nm') S.name = e.target.value;
   if (e.target.id === 'em') S.email = e.target.value;
   if (e.target.id === 'nm' || e.target.id === 'em') { const s = summary(); const c = document.querySelector('aside'); if (c) c.innerHTML = s.card; document.getElementById('bar').innerHTML = s.bar; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const map = { codein: 'code', passin: 'pass', grpin: 'groups' }, act = map[e.target.id];
+  if (act) { e.preventDefault(); document.querySelector(`[data-act="${act}"]`)?.click(); }
 });
 boot();
 </script>
