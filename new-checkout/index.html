@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Birds Park · Book your day (prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://api.convious.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>
+:root{--g:#14532d;--g2:#1f6f43;--g-soft:#e7f2ec;--ink:#1c1c1c;--mute:#5d625f;--line:#e3e8e5;--bg:#f5f7f6;--warn:#fff4e5;--warn-ink:#6b4300}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.proto{background:#1c1c1c;color:#fff;font-size:13px;text-align:center;padding:8px 14px}
+header{background:var(--g);color:#fff}
+.hwrap{max-width:1120px;margin:0 auto;padding:18px 20px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.steps{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.steps span{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#d8ebe0}
+.steps span.on{background:#fff;color:var(--g);font-weight:700}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 120px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.col{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:18px}
+aside{flex:1 1 300px;position:sticky;top:16px}
+h1{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.15;margin:0;letter-spacing:-.01em}
+h2{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--g);margin:10px 0 0}
+.sub{color:var(--mute);font-size:15px;margin:4px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head strong{font-size:16px}
+.navb{width:40px;height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--g)}
+.navb:disabled{opacity:.35}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd{font-size:12px;color:var(--mute);text-align:center;padding:4px 0}
+.day{min-height:62px;border-radius:12px;border:1px solid transparent;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;font-size:15px;font-weight:600;color:var(--ink)}
+.day small{font-size:11px;font-weight:500;color:var(--mute);text-align:center;line-height:1.2}
+.day.open{background:var(--g-soft)}
+.day.open:hover{border-color:var(--g2)}
+.day.closed{background:#f0f0f0;color:#777}
+.day.past{color:#bbb;background:transparent}
+.day.sel{background:var(--g);color:#fff}.day.sel small{color:#cfe8da}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.why{background:var(--warn);color:var(--warn-ink);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5}
+.prod{display:flex;flex-direction:column;gap:12px}
+.prod-top{display:flex;gap:14px;align-items:flex-start}
+.thumb{width:72px;height:72px;border-radius:14px;object-fit:cover;background:var(--g-soft);flex:none}
+.prod-top h3{margin:0;font-size:17px}
+.prod-top p{margin:4px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
+.price{margin-left:auto;text-align:right;font-weight:700;white-space:nowrap}
+.price small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;border:1px solid #c7d5cd;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.chip small{font-size:11px;font-weight:500;color:var(--mute)}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}.chip.on small{color:#cfe8da}
+.chip.full{background:#f1f1f1;color:#888;border-color:#e3e3e3;text-decoration:line-through}
+.chip.full small{text-decoration:none}
+.row{display:flex;align-items:center;gap:12px;padding-top:10px;border-top:1px solid #eef2ef}
+.row .nm{flex:1 1 auto;font-size:15px;font-weight:600}
+.row .nm small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.step{width:40px;height:40px;border-radius:20px;border:1px solid #c7d5cd;background:#fff;color:var(--g);font-size:20px;line-height:1}
+.step:disabled{color:#c4c4c4;border-color:#ececec}
+.qty{width:22px;text-align:center;font-weight:700}
+.note{font-size:13px;color:var(--mute)}
+.off{background:#f3f3f3;border-color:#e8e8e8}
+.off h3{color:#666}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.tag.few{background:#fff1d6;color:#7a4b00}
+.tag.no{background:#e9e9e9;color:#555}
+.linkb{background:none;border:0;color:var(--g);font-weight:700;padding:0;font-size:14px;text-decoration:underline}
+.sum{display:flex;flex-direction:column;gap:10px}
+.sum h3{margin:0;font-size:17px}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.line span:first-child{color:#333}
+.line.fee span{color:var(--mute)}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;border-top:1px solid var(--line);padding-top:12px}
+.cta{width:100%;min-height:52px;border-radius:26px;border:0;background:var(--g);color:#fff;font-size:16px;font-weight:700}
+.cta:disabled{background:#a9bdb1}
+.ghost{width:100%;min-height:48px;border-radius:24px;border:1px solid #c7d5cd;background:#fff;color:var(--g);font-size:15px;font-weight:600}
+.empty{font-size:14px;color:var(--mute)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.field input{height:48px;border-radius:12px;border:1px solid #c7d5cd;padding:0 14px;font-size:15px;font-family:inherit}
+.pay{display:flex;gap:12px;align-items:center;font-size:15px;cursor:pointer}
+.pay input{width:20px;height:20px;accent-color:var(--g)}
+.bar{display:none}
+.skel{height:120px;border-radius:18px;background:linear-gradient(90deg,#eceeed,#f6f7f6,#eceeed);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.done{text-align:center;padding:36px 22px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.tick{width:64px;height:64px;border-radius:32px;background:var(--g-soft);display:flex;align-items:center;justify-content:center;color:var(--g)}
+@media (max-width:860px){
+  aside{position:static;flex-basis:100%}
+  aside .sum-card{display:none}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px 18px;gap:12px;align-items:center;z-index:5}
+  .bar .t{flex:1}.bar .t small{display:block;color:var(--mute);font-size:12px}.bar .t b{font-size:19px}
+  .bar .cta{width:auto;padding:0 24px}
+  h1{font-size:26px}
+  .steps span:not(.on){display:none}.steps span.on{white-space:nowrap}.brand{white-space:nowrap}
+  .prod-top p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .hwrap{flex-wrap:nowrap}.steps{flex-wrap:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="proto" role="note">Prototype of a new booking flow. Live times and prices, but no order is placed and nothing is charged.</div>
+<header><div class="hwrap"><div class="brand">Birds Park</div><nav class="steps" aria-label="Booking steps" id="steps"></nav></div></header>
+<main id="app"><div class="col"><div class="skel"></div><div class="skel"></div></div></main>
+<div class="bar" id="bar"></div>
+
+<script>
+const API = 'https://api.convious.com/api/v1', SLUG = 'birds_park_test';
+const COOKIE = 'proto' + Math.random().toString(36).slice(2, 10);
+// The shop as collections: a section per experience area, each holding products (a category = one product, its tickets = its variants).
+const COLLECTIONS = [
+  { key: 'category.parrot_paradise' },
+  { key: 'category.penguin_island' },
+  { key: 'category.poney_ride' },
+  { title: 'More to explore', keys: ['category.chouette_feeding', 'category.birds_of_prey', 'category.dangerous_snakes', 'category.butterflies', 'category.feed_the_hamster'] }
+];
+const S = { step: 'date', month: null, day: null, why: null, slot: {}, qty: {}, ext: {}, pay: 'now', name: '', email: '', ref: '' };
+let STR = {}, money = n => '£' + n.toFixed(2), SECTIONS = [], PRODUCTS = {}, AV = {}, CLOSED = {}, EARLIEST = null;
+const DAYDATA = {}, EXTRAS = {};
+
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const TODAY = iso(new Date());
+const fmt = (s, o) => parse(s).toLocaleDateString('en-GB', o);
+const long = s => fmt(s, { weekday: 'long', day: 'numeric', month: 'long' });
+const short = s => fmt(s, { weekday: 'short', day: 'numeric', month: 'short' });
+const hm = t => (t || '').slice(0, 5);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const strip = s => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const cms = k => { if (!k) return ''; const [ns, kk] = k.split(/\.(.+)/); return strip((STR[ns] || {})[kk] || ''); };
+const getJSON = async p => { const r = await fetch(API + p); if (!r.ok) throw new Error(r.status + ' ' + p.split('?')[0]); return r.json(); };
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const isFee = a => /booking ?fee|service ?fee|transaction|admin(istration)? fee/i.test(a.name);
+
+async function lists(uuid) {
+  const d = await getJSON(`/widget/${SLUG}/lists/${uuid ? uuid + '/' : ''}?position=BEFORE&time_period=${TODAY.slice(0, 7)}`).catch(() => ({}));
+  return (d.products_lists || []).filter(c => c.is_enabled && c.show_in_checkout);
+}
+
+async function boot() {
+  try {
+    const to = new Date(); to.setDate(to.getDate() + 75);
+    const [cfg, top, ead] = await Promise.all([
+      getJSON(`/accounts/${SLUG}/config/`), lists(null),
+      getJSON(`/accounts/${SLUG}/earliest_available_date/`).catch(() => ({}))
+    ]);
+    STR = (cfg.strings && cfg.strings.en) || {};
+    EARLIEST = ead.earliest_available_date || null;
+    const cur = cfg.currency || { code: 'GBP' };
+    const nf = new Intl.NumberFormat('en-GB', { style: 'currency', currency: cur.code });
+    money = n => nf.format(n);
+    const byKey = {}; top.forEach(c => byKey[c.cms_key] = c);
+    for (const col of COLLECTIONS) {
+      let prods = [], title = col.title;
+      if (col.key) {
+        const parent = byKey[col.key]; if (!parent) continue;
+        title = cms(parent.cms_key) || title;
+        prods = parent.children_type === 'ARTICLES' ? [parent] : await lists(parent.uuid);
+      } else prods = col.keys.map(k => byKey[k]).filter(Boolean);
+      prods = prods.filter(p => p.children_type === 'ARTICLES');
+      if (!prods.length) continue;
+      prods.forEach(p => PRODUCTS[p.uuid] = { id: p.uuid, name: cap(cms(p.cms_key) || p.cms_key), desc: cms(p.description_cms_key), img: p.square_image });
+      SECTIONS.push({ title, ids: prods.map(p => p.uuid) });
+    }
+    await Promise.all(Object.keys(PRODUCTS).map(async id => {
+      const d = await getJSON(`/accounts/${SLUG}/dated_availability/?date_from=${TODAY}&date_to=${iso(to)}&products_list_id=${id}`).catch(() => ({}));
+      AV[id] = d.dates || {};
+      getJSON(`/cart/${SLUG}/closed_days/?date_from=${TODAY}&date_to=${iso(to)}&product_list_uuid=${id}`)
+        .then(cd => { CLOSED[id] = new Set((cd.closed_days || []).map(x => typeof x === 'string' ? x : (x.date || ''))); }).catch(() => {});
+    }));
+    // An experience with no open day in the coming weeks is left out, not shown as closed every day
+    for (const id of Object.keys(PRODUCTS)) if (!Object.values(AV[id] || {}).some(v => v.available)) delete PRODUCTS[id];
+    SECTIONS = SECTIONS.map(s => ({ ...s, ids: s.ids.filter(id => PRODUCTS[id]) })).filter(s => s.ids.length);
+    const first = Object.values(AV).flatMap(a => Object.keys(a).filter(k => a[k].available)).sort()[0] || TODAY;
+    S.month = first.slice(0, 7);
+    render();
+  } catch (e) {
+    document.getElementById('app').innerHTML = `<div class="col"><div class="card"><h1>The shop could not load</h1><p class="sub">${esc(e.message)}. Please try again in a moment.</p></div></div>`;
+  }
+}
+
+const openOn = d => Object.keys(PRODUCTS).filter(id => AV[id]?.[d]?.available);
+function reasonFor(id, d) {
+  if ((EARLIEST && d < EARLIEST) || d < TODAY) return 'Online booking for this day has closed';
+  if (CLOSED[id]?.has(d)) return 'Closed on this day';
+  if (!AV[id] || !(d in AV[id])) return 'Not on sale yet for this day';
+  return 'Not available on this day';
+}
+const nextOpen = (id, d) => Object.keys(AV[id] || {}).sort().find(k => k > d && AV[id][k].available);
+
+// One day, one product: every time slot with its tickets, prices and places left.
+async function loadDay(id, d) {
+  const k = id + '|' + d; if (DAYDATA[k]) return DAYDATA[k].p;
+  let done; DAYDATA[k] = { state: 'loading', p: new Promise(r => done = r) };
+  try {
+    const v = AV[id][d], slots = ((v.timeslots || [])[0] || []);
+    const ask = slots.length ? slots : [{ startTime: null, endTime: null }];
+    const res = await Promise.all(ask.map(async s => {
+      const ts = s.startTime ? `&time_slot_start=${hm(s.startTime)}${s.endTime ? '&time_slot_end=' + hm(s.endTime) : ''}` : '';
+      const a = await getJSON(`/widget/${SLUG}/articles/?event_date=${d}&language=en&cookie=${COOKIE}&list=${id}${ts}&type=ARTICLES&include_rtp_price_from=1`);
+      const arts = (a.articles || []).map(x => ({ id: x.uuid, name: x.name, price: Number(x.price), min: x.min_tickets || 1, max: x.max_tickets || 10 })).filter(x => !isFee(x));
+      const av = (a.availability || []).map(g => g.availability);
+      return { start: s.startTime ? hm(s.startTime) : null, end: s.endTime ? hm(s.endTime) : null, arts, left: av.length ? Math.min(...av) : null };
+    }));
+    DAYDATA[k] = { state: 'ok', slots: res };
+    if (!S.slot[k]) { const f = res.find(s => s.left !== 0 && s.arts.length); if (f) S.slot[k] = f.start || 'all'; }
+  } catch (e) { DAYDATA[k] = { state: 'error' }; }
+  done(); render();
+}
+async function loadExtras(d) {
+  if (EXTRAS[d]) return;
+  EXTRAS[d] = { state: 'loading', arts: [], fee: null };
+  const ids = [...new Set(Object.keys(S.qty).filter(k => S.qty[k] > 0).map(k => k.split('|')[0]))];
+  const all = await Promise.all(ids.map(id => getJSON(`/widget/${SLUG}/articles/?event_date=${d}&language=en&cookie=${COOKIE}&list=${id}&type=UPSELL`).catch(() => ({}))));
+  const seen = {}, arts = [];
+  let fee = null;
+  all.flatMap(a => a.articles || []).forEach(x => {
+    const it = { id: x.uuid, name: x.name, price: Number(x.price), max: x.max_tickets || 10 };
+    if (isFee(it)) { if (it.price > 0) fee = fee || it; return; }
+    if (!seen[it.id] && it.price > 0) { seen[it.id] = 1; arts.push(it); }
+  });
+  EXTRAS[d] = { state: 'ok', arts: arts.slice(0, 4), fee };
+  render();
+}
+
+// Basket: a line per product, time and ticket
+function basket() {
+  const lines = [];
+  for (const key in S.qty) {
+    const q = S.qty[key]; if (!q) continue;
+    const [id, d, slot, art] = key.split('|');
+    const dd = DAYDATA[id + '|' + d]; if (!dd || dd.state !== 'ok') continue;
+    const sl = dd.slots.find(s => (s.start || 'all') === slot); const a = sl && sl.arts.find(x => x.id === art); if (!a) continue;
+    lines.push({ key, label: `${q} × ${a.name}`, sub: PRODUCTS[id].name + (sl.start ? ' · ' + sl.start : ''), amount: a.price * q, q, pid: id, start: sl.start, end: sl.end });
+  }
+  const ex = EXTRAS[S.day];
+  if (ex && ex.state === 'ok') ex.arts.forEach(a => { const q = S.ext[a.id] || 0; if (q) lines.push({ key: 'x' + a.id, label: `${q} × ${a.name}`, sub: 'Extra', amount: a.price * q, q }); });
+  const tickets = lines.filter(l => !l.key.startsWith('x')).reduce((n, l) => n + l.q, 0);
+  const fee = tickets && ex && ex.fee ? ex.fee.price : 0;
+  const total = lines.reduce((n, l) => n + l.amount, 0) + fee;
+  // Two experiences whose times overlap can't both be visited: warn before paying
+  const timed = lines.filter(l => l.start && l.end), clash = [];
+  timed.forEach((a, i) => timed.slice(i + 1).forEach(b => { if (a.pid !== b.pid && mins(a.start) < mins(b.end) && mins(b.start) < mins(a.end)) clash.push(`${PRODUCTS[a.pid].name} ${a.start}–${a.end} and ${PRODUCTS[b.pid].name} ${b.start}–${b.end} overlap.`); }));
+  return { lines, tickets, fee, total, clash };
+}
+const setQ = (key, v) => { S.qty[key] = Math.max(0, v); delete EXTRAS[S.day]; render(); };
+
+// ---------- screens ----------
+function stepsNav() {
+  const names = [['date', 'Date'], ['choose', 'Experiences'], ['basket', 'Basket'], ['details', 'Details']];
+  const i = names.findIndex(n => n[0] === S.step);
+  document.getElementById('steps').innerHTML = names.map((n, j) => `<span class="${j === i ? 'on' : ''}" ${j === i ? 'aria-current="step"' : ''}>${j + 1} ${n[1]}</span>`).join('');
+}
+
+function calendar() {
+  const [y, m] = S.month.split('-').map(Number);
+  const first = new Date(y, m - 1, 1), lead = (first.getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
+  const thisMonth = TODAY.slice(0, 7), lastMonth = iso(new Date(new Date().setDate(new Date().getDate() + 75))).slice(0, 7);
+  let cells = '';
+  for (let i = 0; i < lead; i++) cells += '<span></span>';
+  for (let n = 1; n <= days; n++) {
+    const d = `${S.month}-${String(n).padStart(2, '0')}`, open = openOn(d).length, past = d < TODAY;
+    const cls = past ? 'past' : d === S.day ? 'sel' : open ? 'open' : 'closed';
+    const sub = past ? '' : open ? `${open} to book` : 'Closed';
+    cells += `<button class="day ${cls}" data-act="day" data-v="${d}" ${past ? 'disabled' : ''} aria-label="${long(d)}${past ? '' : ', ' + sub}">${n}<small>${sub}</small></button>`;
+  }
+  const title = first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  return `<div class="card"><div class="cal-head"><button class="navb" data-act="month" data-v="-1" aria-label="Previous month" ${S.month <= thisMonth ? 'disabled' : ''}>‹</button><strong>${title}</strong><button class="navb" data-act="month" data-v="1" aria-label="Next month" ${S.month >= lastMonth ? 'disabled' : ''}>›</button></div>
+  <div class="grid7">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<span class="wd">${w}</span>`).join('')}${cells}</div>
+  <div class="legend"><span><i style="background:var(--g-soft)"></i>Open, with the number of experiences you can book</span><span><i style="background:#f0f0f0"></i>Nothing to book</span></div></div>`;
+}
+
+function screenDate() {
+  let why = '';
+  if (S.why) {
+    const n = Object.keys(PRODUCTS).map(id => nextOpen(id, S.why)).filter(Boolean).sort()[0];
+    why = `<div class="why" role="status"><strong>${long(S.why)}: nothing can be booked online.</strong><br>${esc(reasonFor(Object.keys(PRODUCTS)[0], S.why))} for every experience.${n ? ` The next day with something to book is <button class="linkb" data-act="day" data-v="${n}">${long(n)}</button>.` : ''}</div>`;
+  }
+  return `<div class="col"><div><h1>When are you visiting?</h1><p class="sub">Pick a day to see every experience, time and price for it.</p></div>${calendar()}${why}</div>`;
+}
+
+function productCard(id) {
+  const p = PRODUCTS[id], d = S.day, k = id + '|' + d;
+  const img = p.img ? `<img class="thumb" src="${esc(p.img)}" alt="">` : `<div class="thumb" aria-hidden="true"></div>`;
+  if (!AV[id]?.[d]?.available) {
+    const n = nextOpen(id, d);
+    return `<div class="card prod off"><div class="prod-top">${img}<div><h3>${esc(p.name)}</h3><p>${esc(reasonFor(id, d))}.${n ? ` Next available ${short(n)}.` : ''}</p></div><span class="tag no price" style="margin-left:auto">Not today</span></div></div>`;
+  }
+  const dd = DAYDATA[k];
+  if (!dd || dd.state === 'loading') { loadDay(id, d); return `<div class="skel" aria-label="Loading ${esc(p.name)}"></div>`; }
+  if (dd.state === 'error') return `<div class="card prod"><div class="prod-top">${img}<div><h3>${esc(p.name)}</h3><p>Times could not load. Try again in a moment.</p></div></div></div>`;
+  const prices = dd.slots.flatMap(s => s.arts.map(a => a.price)).filter(x => x > 0);
+  const from = prices.length ? Math.min(...prices) : 0;
+  const timed = dd.slots.some(s => s.start);
+  const cur = S.slot[k], sl = dd.slots.find(s => (s.start || 'all') === cur);
+  const lefts = dd.slots.map(s => s.left).filter(x => x != null && x > 0);
+  const few = lefts.length && Math.min(...lefts) <= 5;
+  const chips = timed ? `<div class="chips" role="group" aria-label="Times">${dd.slots.map(s => {
+    const full = s.left === 0 || !s.arts.length, on = cur === s.start;
+    const lab = full ? 'Full' : s.left == null ? 'Open' : s.left <= 5 ? `${s.left} left` : `${s.left} places`;
+    return `<button class="chip ${on ? 'on' : ''} ${full ? 'full' : ''}" data-act="slot" data-v="${k}|${s.start}" ${full ? 'disabled' : ''} aria-pressed="${on}">${s.start}<small>${lab}</small></button>`;
+  }).join('')}</div>` : '';
+  let rows = '';
+  if (sl) {
+    const used = sl.arts.reduce((n, a) => n + (S.qty[`${k}|${cur}|${a.id}`] || 0), 0);
+    const cap = sl.left == null ? 99 : sl.left;
+    rows = sl.arts.map(a => {
+      const key = `${k}|${cur}|${a.id}`, q = S.qty[key] || 0;
+      const maxed = q >= a.max || used >= cap;
+      return `<div class="row"><div class="nm">${esc(a.name)}<small>${a.price > 0 ? money(a.price) : 'Free'}</small></div>
+      <button class="step" data-act="qty" data-v="${key}" data-d="-1" aria-label="One fewer ${esc(a.name)}" ${q ? '' : 'disabled'}>−</button><span class="qty" aria-live="polite">${q}</span>
+      <button class="step" data-act="qty" data-v="${key}" data-d="1" aria-label="One more ${esc(a.name)}" ${maxed ? 'disabled' : ''}>+</button></div>`;
+    }).join('');
+    if (sl.left != null && used >= cap) rows += `<div class="note">That's every place left at ${sl.start}.</div>`;
+  } else if (timed) rows = `<div class="note">Every time is full on this day.${nextOpen(id, d) ? ` Next available ${short(nextOpen(id, d))}.` : ''}</div>`;
+  return `<div class="card prod"><div class="prod-top">${img}<div><h3>${esc(p.name)}</h3>${p.desc ? `<p>${esc(p.desc.slice(0, 160))}${p.desc.length > 160 ? '…' : ''}</p>` : ''}</div>
+  <div class="price">${from ? money(from) : 'Free'}<small>${from ? 'from' : ''}</small>${few ? '<div style="margin-top:6px"><span class="tag few">Few places</span></div>' : ''}</div></div>${chips}${rows}</div>`;
+}
+
+function screenChoose() {
+  const body = SECTIONS.map(s => `<h2>${esc(s.title)}</h2>${s.ids.map(productCard).join('')}`).join('');
+  return `<div class="col"><div><h1>${long(S.day)}</h1><p class="sub">Everything you can book for this day. <button class="linkb" data-act="go" data-v="date">Change day</button></p></div>${body}</div>`;
+}
+
+function screenBasket() {
+  loadExtras(S.day);
+  const ex = EXTRAS[S.day], b = basket();
+  const extras = !ex || ex.state === 'loading' ? '<div class="skel" style="height:80px"></div>' : ex.arts.length ? ex.arts.map(a => {
+    const q = S.ext[a.id] || 0;
+    return `<div class="row"><div class="nm">${esc(a.name)}<small>${money(a.price)}</small></div><button class="step" data-act="ext" data-v="${a.id}" data-d="-1" aria-label="One fewer ${esc(a.name)}" ${q ? '' : 'disabled'}>−</button><span class="qty">${q}</span><button class="step" data-act="ext" data-v="${a.id}" data-d="1" aria-label="One more ${esc(a.name)}" ${q >= a.max ? 'disabled' : ''}>+</button></div>`;
+  }).join('') : '<div class="note">No extras for these experiences.</div>';
+  return `<div class="col"><div><h1>Your basket</h1><p class="sub">${long(S.day)} · <button class="linkb" data-act="go" data-v="choose">Add more</button></p></div>
+  <div class="card sum">${b.lines.filter(l => !l.key.startsWith('x')).map(l => `<div class="line"><span>${esc(l.label)}<br><small class="note">${esc(l.sub)}</small></span><span>${money(l.amount)}</span></div>`).join('') || '<div class="empty">Nothing chosen yet.</div>'}</div>
+  ${b.clash.length ? `<div class="why" role="status"><strong>Check your times</strong><br>${b.clash.map(esc).join('<br>')} You can change a time on the <button class="linkb" data-act="go" data-v="choose">experiences page</button>.</div>` : ''}
+  ${ex && ex.state === 'ok' && !ex.arts.length ? '' : `<h2>Make it a better day</h2><div class="card">${extras}</div>`}</div>`;
+}
+
+function screenDetails() {
+  return `<div class="col"><div><h1>Almost there</h1><p class="sub">Where should we send your tickets?</p></div>
+  <div class="card" style="display:flex;flex-direction:column;gap:14px">
+  <label class="field">Full name<input id="nm" autocomplete="name" value="${esc(S.name)}"></label>
+  <label class="field">Email<input id="em" type="email" autocomplete="email" value="${esc(S.email)}"></label></div>
+  <h2>How do you want to pay?</h2>
+  <div class="card" style="display:flex;flex-direction:column;gap:14px">
+  <label class="pay"><input type="radio" name="pay" data-act="pay" value="now" ${S.pay === 'now' ? 'checked' : ''}> Pay now, card or wallet</label>
+  <label class="pay"><input type="radio" name="pay" data-act="pay" value="venue" ${S.pay === 'venue' ? 'checked' : ''}> Pay at the park when you arrive</label></div>
+  <div class="card" style="display:flex;gap:10px"><label class="field" style="flex:1">Discount code<input placeholder="Optional" disabled title="Not active in this prototype"></label></div></div>`;
+}
+
+function screenDone() {
+  const b = basket();
+  return `<div class="col"><div class="card done"><div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
+  <h1>See you on ${fmt(S.day, { weekday: 'long', day: 'numeric', month: 'long' })}</h1>
+  <p class="sub">This is where your confirmation would arrive${S.email ? ' at ' + esc(S.email) : ''}. In this prototype no order was placed and nothing was charged.</p>
+  <div class="card sum" style="width:100%;max-width:440px;text-align:left">${b.lines.map(l => `<div class="line"><span>${esc(l.label)}<br><small class="note">${esc(l.sub)}</small></span><span>${money(l.amount)}</span></div>`).join('')}${b.fee ? `<div class="line fee"><span>Booking fee</span><span>${money(b.fee)}</span></div>` : ''}<div class="tot"><span>${S.pay === 'venue' ? 'To pay at the park' : 'Total'}</span><span>${money(b.total)}</span></div></div>
+  <button class="ghost" style="max-width:440px" data-act="restart">Start again</button></div></div>`;
+}
+
+function summary() {
+  const b = basket();
+  const next = { date: null, choose: 'basket', basket: 'details', details: 'done' }[S.step];
+  const label = { choose: 'Continue', basket: 'Continue', details: S.pay === 'venue' ? 'Reserve' : 'Pay ' + money(b.total) }[S.step];
+  const off = !b.tickets || (S.step === 'details' && !(S.name.trim() && /\S+@\S+\.\S+/.test(S.email)));
+  const list = b.lines.map(l => `<div class="line"><span>${esc(l.label)}<br><small class="note">${esc(l.sub)}</small></span><span>${money(l.amount)}</span></div>`).join('');
+  const card = `<div class="card sum sum-card"><h3>Your day</h3>${S.day ? `<div class="note">${long(S.day)}</div>` : ''}${list || '<div class="empty">Choose a day, then your experiences.</div>'}${b.fee ? `<div class="line fee"><span>Booking fee</span><span>${money(b.fee)}</span></div>` : ''}${b.tickets ? `<div class="tot"><span>Total</span><span>${money(b.total)}</span></div>` : ''}${next ? `<button class="cta" data-act="go" data-v="${next}" ${off ? 'disabled' : ''}>${label}</button>` : ''}</div>`;
+  const bar = next ? `<div class="t"><small>${b.tickets ? b.tickets + ' ticket' + (b.tickets > 1 ? 's' : '') + (b.fee ? ' · incl. booking fee' : '') : 'Nothing chosen yet'}</small><b>${money(b.total)}</b></div><button class="cta" data-act="go" data-v="${next}" ${off ? 'disabled' : ''}>${label}</button>` : '';
+  return { card, bar };
+}
+
+function render() {
+  if (!S.month) return;
+  stepsNav();
+  const app = document.getElementById('app');
+  const focus = document.activeElement && document.activeElement.id;
+  const main = { date: screenDate, choose: screenChoose, basket: screenBasket, details: screenDetails, done: screenDone }[S.step]();
+  const sm = S.step === 'date' || S.step === 'done' ? { card: '', bar: '' } : summary();
+  app.innerHTML = main + (sm.card ? `<aside>${sm.card}</aside>` : '');
+  const bar = document.getElementById('bar'); bar.innerHTML = sm.bar; bar.style.visibility = sm.bar ? 'visible' : 'hidden';
+  if (focus) { const el = document.getElementById(focus); if (el) { el.focus(); const v = el.value; el.value = ''; el.value = v; } }
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
+  const a = t.dataset.act, v = t.dataset.v;
+  if (a === 'day') { if (openOn(v).length) { S.day = v; S.why = null; S.step = 'choose'; scrollTo(0, 0); } else { S.why = v; } S.month = v.slice(0, 7); }
+  else if (a === 'month') { const [y, m] = S.month.split('-').map(Number); const d = new Date(y, m - 1 + Number(v), 1); S.month = iso(d).slice(0, 7); S.why = null; }
+  else if (a === 'slot') { const i = v.lastIndexOf('|'); S.slot[v.slice(0, i)] = v.slice(i + 1); }
+  else if (a === 'qty') { setQ(v, (S.qty[v] || 0) + Number(t.dataset.d)); return; }
+  else if (a === 'ext') { S.ext[v] = Math.max(0, (S.ext[v] || 0) + Number(t.dataset.d)); }
+  else if (a === 'go') { S.step = v; scrollTo(0, 0); }
+  else if (a === 'restart') { Object.assign(S, { step: 'date', day: null, why: null, slot: {}, qty: {}, ext: {}, name: '', email: '' }); scrollTo(0, 0); }
+  else if (a === 'pay') return;
+  render();
+});
+document.addEventListener('change', e => { if (e.target.dataset.act === 'pay') { S.pay = e.target.value; render(); } });
+document.addEventListener('input', e => {
+  if (e.target.id === 'nm') S.name = e.target.value;
+  if (e.target.id === 'em') S.email = e.target.value;
+  if (e.target.id === 'nm' || e.target.id === 'em') { const s = summary(); const c = document.querySelector('aside'); if (c) c.innerHTML = s.card; document.getElementById('bar').innerHTML = s.bar; }
+});
+boot();
+</script>
+</body>
+</html>
