@@ -123,11 +123,12 @@ details.plan ul{margin:8px 0 0;padding-left:18px}
 </style>
 </head>
 <body>
-<div class="proto" role="note">Prototype of a new booking flow. Times, places and prices are live; parts tagged <span class="sim">Simulated</span> show features still being built, with example data. No order is placed and nothing is charged.</div>
+<div class="proto" role="note">Prototype of a new booking flow. Times, places and prices are live; parts tagged <span class="sim">Simulated</span> show features still being built, with example data. No order is placed and nothing is charged. <a href="../new-control-panel/" style="color:#f2b705">Change these in the control panel</a><span id="cpnote"></span></div>
 <header><div class="hwrap"><div class="brand">Birds Park</div><span id="store"></span><nav class="steps" aria-label="Booking steps" id="steps"></nav></div></header>
 <main id="app"><div class="col"><div class="skel"></div><div class="skel"></div></div></main>
 <div class="bar" id="bar"></div>
 
+<script src="sim.js"></script>
 <script>
 const API = 'https://api.convious.com/api/v1', SLUG = 'birds_park_test';
 const COOKIE = 'proto' + Math.random().toString(36).slice(2, 10);
@@ -137,24 +138,8 @@ const COLLECTIONS = [
   { key: 'category.poney_ride' },
   { title: 'More to explore', keys: ['category.chouette_feeding', 'category.birds_of_prey', 'category.dangerous_snakes', 'category.butterflies', 'category.feed_the_hamster'] }
 ];
-// ---------- simulated features (example data, matched to live products by name) ----------
-const SIM = {
-  options: {
-    'Lorikeet Landing': { title: 'Nectar cup', choices: [{ id: 'reg', name: 'Regular cup', add: 0 }, { id: 'lg', name: 'Large cup', add: 1.5 }] },
-    'Penguin Photo Session': { title: 'Your photos', choices: [{ id: 'dig', name: 'Digital photos', add: 0 }, { id: 'album', name: 'Digital photos and a printed album', add: 12 }] }
-  },
-  addon: { 'Penguin Feeding': { name: 'Bucket of fish', price: 3 } },
-  limit: { 'Chouette feeding': 6, 'Lorikeet Landing': 6 },
-  passCovers: ['Penguin Feeding', 'Lorikeet Landing'],
-  bundle: { name: 'Parrot Paradise Day', parts: ['Lorikeet Landing', 'Macaw Flight Show', 'Behind the Feathers'], off: 0.15 },
-  codes: {
-    'GIFT-LORIKEET': { kind: 'gift', covers: 'Lorikeet Landing', text: 'Gift voucher: one Lorikeet Landing ticket' },
-    'WINTER10': { kind: 'discount', pct: 10, text: 'WINTER10: 10% off tickets' }
-  },
-  groupCode: 'SCHOOL24',
-  group: [{ id: 'pupil', name: 'Pupil (4 to 16)', price: 6 }, { id: 'teacher', name: 'Teacher', price: 0 }],
-  cutoffMin: 30, moveFee: 2
-};
+// ---------- simulated features: example settings shared with the control panel (sim.js) ----------
+const SIM = BP.load();
 const S = { step: 'date', month: null, day: null, why: null, slot: {}, qty: {}, opt: {}, addon: {}, bund: {}, bpick: {}, ext: {}, codes: [], codeMsg: '', pass: '', passMsg: '', store: 'public', gq: {}, gday: null, pay: 'now', name: '', email: '', order: null, moving: null, moveMsg: '' };
 let STR = {}, money = n => '£' + n.toFixed(2), SECTIONS = [], PRODUCTS = {}, AV = {}, CLOSED = {}, EARLIEST = null;
 const DAYDATA = {};
@@ -209,7 +194,7 @@ async function boot() {
       getJSON(`/cart/${SLUG}/closed_days/?date_from=${TODAY}&date_to=${iso(to)}&product_list_uuid=${id}`)
         .then(cd => { CLOSED[id] = new Set((cd.closed_days || []).map(x => typeof x === 'string' ? x : (x.date || ''))); }).catch(() => {});
     }));
-    for (const id of Object.keys(PRODUCTS)) if (!Object.values(AV[id] || {}).some(v => v.available)) delete PRODUCTS[id];
+    for (const id of Object.keys(PRODUCTS)) if (!Object.values(AV[id] || {}).some(v => v.available) || SIM.hidden.includes(PRODUCTS[id].name)) delete PRODUCTS[id];
     SECTIONS = SECTIONS.map(s => ({ ...s, ids: s.ids.filter(id => PRODUCTS[id]) })).filter(s => s.ids.length);
     const first = Object.values(AV).flatMap(a => Object.keys(a).filter(k => a[k].available)).sort()[0] || TODAY;
     S.month = first.slice(0, 7);
@@ -256,8 +241,8 @@ const slotUsable = s => s.left !== 0 && s.arts.length && !s.cut;
 function basket() {
   const lines = [];
   const giftLeft = {}, passLeft = {};
-  S.codes.forEach(c => { const x = SIM.codes[c]; if (x.kind === 'gift') giftLeft[x.covers] = (giftLeft[x.covers] || 0) + 1; });
-  if (S.pass) SIM.passCovers.forEach(n => passLeft[n] = 1);
+  S.codes.filter(c => SIM.codesOn && SIM.codes[c]).forEach(c => { const x = SIM.codes[c]; if (x.kind === 'gift') giftLeft[x.covers] = (giftLeft[x.covers] || 0) + 1; });
+  if (S.pass && SIM.passOn) SIM.passCovers.forEach(n => passLeft[n] = 1);
   for (const key in S.qty) {
     const q = S.qty[key]; if (!q) continue;
     const [id, d, slot, art] = key.split('|');
@@ -273,7 +258,7 @@ function basket() {
     const ad = SIM.addon[p.name], an = Math.min(S.addon[key] || 0, q);
     if (ad && an) lines.push({ key: 'a' + key, d, kind: 'addon', label: `${an} × ${ad.name}`, sub: 'Joins your ' + p.name + (sl.start ? ' at ' + sl.start : ''), amount: ad.price * an, q: 0, sim: true });
   }
-  for (const d in S.bund) {
+  for (const d in S.bund) { if (!SIM.bundle.on) break;
     const q = S.bund[d]; if (!q) continue;
     const b = bundleOn(d); if (!b || b.state !== 'ok') continue;
     lines.push({ key: 'b' + d, d, kind: 'bundle', label: `${q} × ${SIM.bundle.name}`, sub: b.parts.map(x => x.name + ' ' + (S.bpick[d + '|' + x.id] || '?')).join(' · '), amount: b.price * q, q, sim: true, times: b.parts.map(x => ({ pid: x.id, start: S.bpick[d + '|' + x.id], end: (x.slots.find(s => s.start === S.bpick[d + '|' + x.id]) || {}).end })) });
@@ -281,7 +266,7 @@ function basket() {
   const tickets = lines.reduce((n, l) => n + l.q, 0);
   const sub = lines.reduce((n, l) => n + l.amount, 0);
   const coveredTotal = lines.reduce((n, l) => n + (l.covered || 0), 0);
-  const pct = S.codes.map(c => SIM.codes[c]).filter(x => x.kind === 'discount').reduce((n, x) => n + x.pct, 0);
+  const pct = S.codes.filter(c => SIM.codesOn).map(c => SIM.codes[c]).filter(x => x && x.kind === 'discount').reduce((n, x) => n + x.pct, 0);
   const disc = pct ? Math.round((sub - coveredTotal) * pct) / 100 : 0;
   const total = Math.max(0, sub - coveredTotal - disc);
   const clash = [];
@@ -291,12 +276,12 @@ function basket() {
   return { lines, tickets, sub, coveredTotal, disc, pct, total, clash: [...new Set(clash)], dates };
 }
 function groupBasket() {
-  const pupils = S.gq.pupil || 0, teachers = S.gq.teacher || 0, free = Math.floor(pupils / 10);
+  const G = SIM.group, pupils = S.gq.pupil || 0, teachers = S.gq.teacher || 0, free = Math.floor(pupils / G.per);
   const paidT = Math.max(0, teachers - free);
   const lines = [];
-  if (pupils) lines.push({ label: `${pupils} × Pupil (4 to 16)`, amount: pupils * 6 });
-  if (teachers) lines.push({ label: `${teachers} × Teacher`, amount: paidT * 8, sub: free ? `${Math.min(free, teachers)} free (one per 10 pupils)` : 'One teacher free per 10 pupils' });
-  return { lines, total: lines.reduce((n, l) => n + l.amount, 0), pupils, teachers, ok: pupils >= 10 && teachers >= 1 && !!S.gday };
+  if (pupils) lines.push({ label: `${pupils} × Pupil (4 to 16)`, amount: pupils * G.pupil });
+  if (teachers) lines.push({ label: `${teachers} × Teacher`, amount: paidT * G.teacher, sub: free ? `${Math.min(free, teachers)} free (one per ${G.per} pupils)` : `One teacher free per ${G.per} pupils` });
+  return { lines, total: lines.reduce((n, l) => n + l.amount, 0), pupils, teachers, ok: pupils >= G.min && teachers >= 1 && !!S.gday };
 }
 
 // ---------- bundle: one price, a time for each part, places from the live slots ----------
@@ -348,7 +333,7 @@ function calendar(act, selDay) {
 
 function passBox() {
   return `<div class="card simc" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>Have an annual pass?</strong>${simTag}</div>
-  ${S.pass ? `<div class="ok">Pass ${esc(S.pass)} added. Penguin Feeding and Lorikeet Landing are included: book a time and one ticket of each is covered. <button class="linkb" data-act="passoff">Remove</button></div>`
+  ${S.pass ? `<div class="ok">Pass ${esc(S.pass)} added. ${esc(SIM.passCovers.join(', ') || 'Nothing')} ${SIM.passCovers.length === 1 ? 'is' : 'are'} included: book a time and one ticket of each is covered. <button class="linkb" data-act="passoff">Remove</button></div>`
   : `<div class="note">Pass holders book a time slot for included experiences at no extra cost.</div><div class="inl"><label class="field">Pass number<input id="passin" placeholder="For example PASS-2041"></label><button class="ghost" data-act="pass">Add pass</button></div>${S.passMsg ? `<div class="why">${esc(S.passMsg)}</div>` : ''}`}</div>`;
 }
 
@@ -360,20 +345,20 @@ function screenDate() {
     why = `<div class="why" role="status"><strong>${long(S.why)}: nothing can be booked online.</strong><br>${esc(reasonFor(Object.keys(PRODUCTS)[0], S.why))} for every experience.${n ? ` The next day with something to book is <button class="linkb" data-act="day" data-v="${n}">${long(n)}</button>.` : ''}</div>`;
   }
   const b = basket();
-  return `<div class="col"><div><h1>When are you visiting?</h1><p class="sub">Pick a day to see every experience, time and price for it.${b.dates.length ? ' You can add more days to the same basket.' : ''}</p></div>${calendar('day', S.day)}${why}${passBox()}
-  <div class="card simc" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>Coming with a school or group?</strong>${simTag}</div>
-  <div class="note">Groups book in their own shop with group prices. Your access code is in the email from the park. Try ${SIM.groupCode}.</div>
-  <div class="inl"><label class="field">Access code<input id="grpin" placeholder="Access code"></label><button class="ghost" data-act="groups">Open the groups shop</button></div>${S.grpMsg ? `<div class="why">${esc(S.grpMsg)}</div>` : ''}</div></div>`;
+  return `<div class="col"><div><h1>When are you visiting?</h1><p class="sub">Pick a day to see every experience, time and price for it.${b.dates.length ? ' You can add more days to the same basket.' : ''}</p></div>${calendar('day', S.day)}${why}${SIM.passOn ? passBox() : ''}
+  ${SIM.group.on ? '' : '<!--'}<div class="card simc" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>Coming with a school or group?</strong>${simTag}</div>
+  <div class="note">Groups book in their own shop with group prices. Your access code is in the email from the park. Try ${esc(SIM.group.code)}.</div>
+  <div class="inl"><label class="field">Access code<input id="grpin" placeholder="Access code"></label><button class="ghost" data-act="groups">Open the groups shop</button></div>${S.grpMsg ? `<div class="why">${esc(S.grpMsg)}</div>` : ''}</div>${SIM.group.on ? '' : '-->'}</div>`;
 }
 
 function screenGroups() {
-  const g = groupBasket(), free = Math.floor((S.gq.pupil || 0) / 10);
+  const G = SIM.group, g = groupBasket(), free = Math.floor((S.gq.pupil || 0) / G.per);
   const row = (id, name, price, note) => { const q = S.gq[id] || 0; return `<div class="row"><div class="nm">${name}<small>${note}</small></div><button class="step" data-act="gq" data-v="${id}" data-d="-1" aria-label="One fewer ${name}" ${q ? '' : 'disabled'}>−</button><span class="qty">${q}</span><button class="step" data-act="gq" data-v="${id}" data-d="1" aria-label="One more ${name}">+</button></div>`; };
   return `<div class="col"><div><h1>School &amp; group visits ${simTag}</h1><p class="sub">This shop is only open with an access code. A group booking is kept apart from regular tickets${Object.values(S.qty).some(Boolean) ? ': your day basket is saved and waits for you' : ''}.</p></div>
   ${calendar('gday', S.gday)}
-  <div class="card prod"><div class="prod-top"><div class="thumb" aria-hidden="true"></div><div><h3>School visit, full day</h3><p>Entry to the whole park for your group${S.gday ? ' on ' + long(S.gday) : ''}. At least 10 pupils.</p></div><div class="price">${money(6)}<small>per pupil</small></div></div>
-  ${row('pupil', 'Pupil (4 to 16)', 6, money(6))}${row('teacher', 'Teacher', 8, free ? `${free} free with ${S.gq.pupil} pupils, then ${money(8)}` : `One free per 10 pupils, then ${money(8)}`)}
-  ${(S.gq.pupil || 0) && S.gq.pupil < 10 ? `<div class="note">Add ${10 - S.gq.pupil} more pupil${10 - S.gq.pupil > 1 ? 's' : ''} to reach the group minimum of 10.</div>` : ''}${S.gq.pupil >= 10 && !(S.gq.teacher) ? '<div class="note">Every group needs at least one teacher.</div>' : ''}${!S.gday ? '<div class="note">Pick a day above.</div>' : ''}</div></div>`;
+  <div class="card prod"><div class="prod-top"><div class="thumb" aria-hidden="true"></div><div><h3>School visit, full day</h3><p>Entry to the whole park for your group${S.gday ? ' on ' + long(S.gday) : ''}. At least ${G.min} pupils.</p></div><div class="price">${money(G.pupil)}<small>per pupil</small></div></div>
+  ${row('pupil', 'Pupil (4 to 16)', G.pupil, money(G.pupil))}${row('teacher', 'Teacher', G.teacher, free ? `${free} free with ${S.gq.pupil} pupils, then ${money(G.teacher)}` : `One free per ${G.per} pupils, then ${money(G.teacher)}`)}
+  ${(S.gq.pupil || 0) && S.gq.pupil < G.min ? `<div class="note">Add ${G.min - S.gq.pupil} more pupil${G.min - S.gq.pupil > 1 ? 's' : ''} to reach the group minimum of ${G.min}.</div>` : ''}${S.gq.pupil >= 10 && !(S.gq.teacher) ? '<div class="note">Every group needs at least one teacher.</div>' : ''}${!S.gday ? '<div class="note">Pick a day above.</div>' : ''}</div></div>`;
 }
 
 function productCard(id) {
@@ -416,7 +401,7 @@ function productCard(id) {
     if (lim) rows += `<div class="note">Up to ${lim} per booking across all ticket types${prodUsed >= lim ? ' (reached)' : ''}. ${simTag}</div>`;
     const o = SIM.options[p.name];
     const selKeys = sl.arts.map(a => `${k}|${cur}|${a.id}`).filter(x => S.qty[x]);
-    if (o && selKeys.length) rows += selKeys.map(key => `<fieldset class="opt"><legend>${esc(o.title)} <span class="note" style="font-weight:500">required</span> ${simTag}</legend>${o.choices.map(c => `<label><input type="radio" name="o${esc(key)}" data-act="opt" data-k="${esc(key)}" value="${c.id}" ${(S.opt[key] || o.choices[0].id) === c.id ? 'checked' : ''}> ${esc(c.name)}<span>${c.add ? '+ ' + money(c.add) + ' each' : 'Included'}</span></label>`).join('')}</fieldset>`).join('');
+    if (o && selKeys.length) rows += selKeys.map(key => `<fieldset class="opt"><legend>${esc(o.title)} <span class="note" style="font-weight:500">${o.required ? 'required' : 'optional'}</span> ${simTag}</legend>${o.choices.map(c => `<label><input type="radio" name="o${esc(key)}" data-act="opt" data-k="${esc(key)}" value="${c.id}" ${(S.opt[key] || o.choices[0].id) === c.id ? 'checked' : ''}> ${esc(c.name)}<span>${c.add ? '+ ' + money(c.add) + ' each' : 'Included'}</span></label>`).join('')}</fieldset>`).join('');
     const ad = SIM.addon[p.name];
     if (ad && selKeys.length) rows += selKeys.map(key => { const q = S.qty[key], n = Math.min(S.addon[key] || 0, q); return `<div class="row"><div class="nm">${esc(ad.name)} ${simTag}<small>${money(ad.price)} · joins your ${sl.start || ''} feeding, one per ticket</small></div><button class="step" data-act="addon" data-v="${esc(key)}" data-d="-1" aria-label="One fewer ${esc(ad.name)}" ${n ? '' : 'disabled'}>−</button><span class="qty">${n}</span><button class="step" data-act="addon" data-v="${esc(key)}" data-d="1" aria-label="One more ${esc(ad.name)}" ${n >= q ? 'disabled' : ''}>+</button></div>`; }).join('');
     if (S.pass && SIM.passCovers.includes(p.name)) rows += `<div class="ok">One ticket is covered by your pass. ${simTag}</div>`;
@@ -426,7 +411,7 @@ function productCard(id) {
 }
 
 function bundleCard() {
-  const d = S.day, b = bundleOn(d);
+  const d = S.day; if (!SIM.bundle.on) return ''; const b = bundleOn(d);
   if (!b) return '';
   if (b.state === 'loading') return '<div class="skel"></div>';
   const q = S.bund[d] || 0;
@@ -442,8 +427,8 @@ function screenChoose() {
 
 function codeBox() {
   return `<div class="card simc" style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>Gift voucher or discount code</strong>${simTag}</div>
-  ${S.codes.map(c => `<div class="ok">${esc(SIM.codes[c].text)} <button class="linkb" data-act="uncode" data-v="${c}">Remove</button></div>`).join('')}
-  <div class="inl"><label class="field">Code<input id="codein" placeholder="Try GIFT-LORIKEET or WINTER10"></label><button class="ghost" data-act="code">Apply</button></div>${S.codeMsg ? `<div class="why">${esc(S.codeMsg)}</div>` : ''}</div>`;
+  ${S.codes.map(c => `<div class="ok">${esc(BP.codeText(c, SIM.codes[c]))} <button class="linkb" data-act="uncode" data-v="${c}">Remove</button></div>`).join('')}
+  <div class="inl"><label class="field">Code<input id="codein" placeholder="Try ${esc(Object.keys(SIM.codes).slice(0, 2).join(' or '))}"></label><button class="ghost" data-act="code">Apply</button></div>${S.codeMsg ? `<div class="why">${esc(S.codeMsg)}</div>` : ''}</div>`;
 }
 
 function linesHtml(b, withDates = true) {
@@ -455,11 +440,11 @@ function screenBasket() {
   return `<div class="col"><div><h1>Your basket</h1><p class="sub"><button class="linkb" data-act="go" data-v="choose">Add more on ${short(S.day)}</button> · <button class="linkb" data-act="go" data-v="date">Add another day</button></p></div>
   <div class="card sum">${linesHtml(b) || '<div class="empty">Nothing chosen yet.</div>'}</div>
   ${b.clash.length ? `<div class="why" role="status"><strong>Check your times</strong><br>${b.clash.map(esc).join('<br>')} You can change a time on the <button class="linkb" data-act="go" data-v="choose">experiences page</button>.</div>` : ''}
-  ${codeBox()}${S.pass ? '' : passBox()}</div>`;
+  ${SIM.codesOn ? codeBox() : ''}${S.pass || !SIM.passOn ? '' : passBox()}</div>`;
 }
 
 function screenDetails() {
-  const g = S.store === 'groups';
+  const g = S.store === 'groups'; if (!SIM.payAtVenue) S.pay = 'now';
   return `<div class="col"><div><h1>Almost there</h1><p class="sub">Where should we send your tickets?</p></div>
   <div class="card" style="display:flex;flex-direction:column;gap:14px">
   <label class="field">${g ? 'School or group name' : 'Full name'}<input id="nm" autocomplete="${g ? 'organization' : 'name'}" value="${esc(S.name)}"></label>
@@ -467,7 +452,7 @@ function screenDetails() {
   <h2>How do you want to pay?</h2>
   <div class="card" style="display:flex;flex-direction:column;gap:14px">
   <label class="pay"><input type="radio" name="pay" data-act="pay" value="now" ${S.pay === 'now' ? 'checked' : ''}> Pay now, card or wallet</label>
-  <label class="pay"><input type="radio" name="pay" data-act="pay" value="venue" ${S.pay === 'venue' ? 'checked' : ''}> Pay at the park when you arrive</label>
+  ${SIM.payAtVenue ? `<label class="pay"><input type="radio" name="pay" data-act="pay" value="venue" ${S.pay === 'venue' ? 'checked' : ''}> Pay at the park when you arrive</label>` : ''}
   <div class="note">One way for the whole booking: lines covered by a pass or voucher sit beside either.</div></div></div>`;
 }
 
@@ -475,9 +460,9 @@ function screenDone() {
   const o = S.order;
   const moveBox = S.moving ? (() => {
     const from = S.moving, opts = openDays().filter(d => d !== from && d > TODAY).slice(0, 8);
-    const soon = (parse(from) - parse(TODAY)) / 864e5 < 1;
+    const soon = (parse(from) - new Date()) / 36e5 < SIM.moveHours;
     return `<div class="card simc" style="text-align:left;width:100%;max-width:520px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:8px;align-items:center"><strong>Move ${long(from)} to another day</strong>${simTag}</div>
-    ${soon ? `<div class="why">Visits can be moved up to 24 hours before. This one is too close.</div>` : `<div class="note">Your times stay the same where they exist on the new day. ${money(SIM.moveFee)} per move.</div><div class="chips">${opts.map(d => `<button class="chip" data-act="moveto" data-v="${d}"><b>${short(d)}</b></button>`).join('')}</div>`}
+    ${soon ? `<div class="why">Visits can be moved up to ${SIM.moveHours} hours before. This one is too close.</div>` : `<div class="note">Your times stay the same where they exist on the new day. ${money(SIM.moveFee)} per move.</div><div class="chips">${opts.map(d => `<button class="chip" data-act="moveto" data-v="${d}"><b>${short(d)}</b></button>`).join('')}</div>`}
     <button class="linkb" data-act="movecancel" style="align-self:flex-start">Keep my date</button></div>`;
   })() : '';
   return `<div class="col"><div class="card done"><div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
@@ -485,7 +470,7 @@ function screenDone() {
   <p class="sub">This is where your confirmation would arrive${o.email ? ' at ' + esc(o.email) : ''}. In this prototype no order was placed and nothing was charged.</p>
   ${S.moveMsg ? `<div class="ok" style="max-width:520px">${esc(S.moveMsg)} ${simTag}</div>` : ''}
   <div class="card sum" style="width:100%;max-width:520px;text-align:left">${o.html}<div class="tot"><span>${o.pay === 'venue' ? 'To pay at the park' : 'Paid'}</span><span>${money(o.total)}</span></div></div>
-  ${o.group ? '' : `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">${o.dates.map(d => `<button class="ghost" data-act="move" data-v="${d}">Change ${short(d)}</button>`).join('')}</div>`}${moveBox}
+  ${o.group || !SIM.moveOn ? '' : `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">${o.dates.map(d => `<button class="ghost" data-act="move" data-v="${d}">Change ${short(d)}</button>`).join('')}</div>`}${moveBox}
   <button class="linkb" data-act="restart">Start a new booking</button></div>${planBox()}</div>`;
 }
 
@@ -563,7 +548,7 @@ document.addEventListener('click', e => {
     else { S.codes.push(c); S.codeMsg = ''; }
   }
   else if (a === 'uncode') S.codes = S.codes.filter(c => c !== v);
-  else if (a === 'groups') { if (val('grpin').toUpperCase() === SIM.groupCode) { S.store = 'groups'; S.grpMsg = ''; S.pay = 'venue'; } else S.grpMsg = 'This access code is not valid.'; }
+  else if (a === 'groups') { if (val('grpin').toUpperCase() === SIM.group.code.toUpperCase()) { S.store = 'groups'; S.grpMsg = ''; S.pay = 'venue'; } else S.grpMsg = 'This access code is not valid.'; }
   else if (a === 'leavegroups') { S.store = 'public'; S.step = 'date'; S.pay = 'now'; }
   else if (a === 'go') { S.step = v; scrollTo(0, 0); }
   else if (a === 'place') { placeOrder(); scrollTo(0, 0); }
@@ -596,6 +581,7 @@ document.addEventListener('keydown', e => {
   const map = { codein: 'code', passin: 'pass', grpin: 'groups' }, act = map[e.target.id];
   if (act) { e.preventDefault(); document.querySelector(`[data-act="${act}"]`)?.click(); }
 });
+if (BP.changed()) document.getElementById('cpnote').innerHTML = ' · <b>Your control panel changes are active.</b>';
 boot();
 </script>
 </body>
