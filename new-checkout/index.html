@@ -142,7 +142,7 @@ const COLLECTIONS = [
 const SIM = BP.load();
 const S = { step: 'date', month: null, day: null, why: null, slot: {}, qty: {}, opt: {}, addon: {}, bund: {}, bpick: {}, ext: {}, codes: [], codeMsg: '', pass: '', passMsg: '', store: 'public', gq: {}, gday: null, pay: 'now', name: '', email: '', order: null, moving: null, moveMsg: '' };
 let STR = {}, money = n => '£' + n.toFixed(2), SECTIONS = [], PRODUCTS = {}, AV = {}, CLOSED = {}, EARLIEST = null;
-const DAYDATA = {};
+const DAYDATA = {}, BLOCK = {};
 
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -194,7 +194,9 @@ async function boot() {
       getJSON(`/cart/${SLUG}/closed_days/?date_from=${TODAY}&date_to=${iso(to)}&product_list_uuid=${id}`)
         .then(cd => { CLOSED[id] = new Set((cd.closed_days || []).map(x => typeof x === 'string' ? x : (x.date || ''))); }).catch(() => {});
     }));
+    for (const id of Object.keys(PRODUCTS)) for (const d in AV[id]) { const r = AV[id][d].available && BP.blocked(SIM, PRODUCTS[id].name, d, TODAY); if (r) { AV[id][d] = { ...AV[id][d], available: false }; BLOCK[id + '|' + d] = r; } }
     for (const id of Object.keys(PRODUCTS)) if (!Object.values(AV[id] || {}).some(v => v.available) || SIM.hidden.includes(PRODUCTS[id].name)) delete PRODUCTS[id];
+    if (!SIM.shopOn) { document.getElementById('app').innerHTML = '<div class="col"><div class="card"><h1>The online shop is closed</h1><p class="sub">Please check back soon.</p></div></div>'; return; }
     SECTIONS = SECTIONS.map(s => ({ ...s, ids: s.ids.filter(id => PRODUCTS[id]) })).filter(s => s.ids.length);
     const first = Object.values(AV).flatMap(a => Object.keys(a).filter(k => a[k].available)).sort()[0] || TODAY;
     S.month = first.slice(0, 7);
@@ -206,6 +208,7 @@ async function boot() {
 
 const openOn = d => Object.keys(PRODUCTS).filter(id => AV[id]?.[d]?.available);
 function reasonFor(id, d) {
+  if (BLOCK[id + '|' + d]) return BLOCK[id + '|' + d];
   if ((EARLIEST && d < EARLIEST) || d < TODAY) return 'Online booking for this day has closed';
   if (CLOSED[id]?.has(d)) return 'Closed on this day';
   if (!AV[id] || !(d in AV[id])) return 'Not on sale yet for this day';
@@ -223,11 +226,12 @@ async function loadDay(id, d) {
     const res = await Promise.all(ask.map(async s => {
       const ts = s.startTime ? `&time_slot_start=${hm(s.startTime)}${s.endTime ? '&time_slot_end=' + hm(s.endTime) : ''}` : '';
       const a = await getJSON(`/widget/${SLUG}/articles/?event_date=${d}&language=en&cookie=${COOKIE}&list=${id}${ts}&type=ARTICLES&include_rtp_price_from=1`);
-      const arts = (a.articles || []).map(x => ({ id: x.uuid, name: x.name, price: Number(x.price), max: x.max_tickets || 10 })).filter(x => !isFee(x));
+      const pn = PRODUCTS[id].name, cm = SIM.cutoff[pn] ?? SIM.cutoffMin;
+      const arts = (a.articles || []).map(x => ({ id: x.uuid, name: x.name, price: BP.priceFor(SIM, pn, d, Number(x.price)), max: x.max_tickets || 10 })).filter(x => !isFee(x));
       const av = (a.availability || []).map(g => g.availability);
       const start = s.startTime ? hm(s.startTime) : null;
-      const cut = start && d === TODAY && mins(start) - SIM.cutoffMin <= nowMin();
-      return { start, end: s.endTime ? hm(s.endTime) : null, arts, left: av.length ? Math.min(...av) : null, cut };
+      const cut = start && d === TODAY && mins(start) - cm <= nowMin();
+      return { start, end: s.endTime ? hm(s.endTime) : null, arts, left: BP.capFor(SIM, pn, d, av.length ? Math.min(...av) : null), cut };
     }));
     DAYDATA[k] = { state: 'ok', slots: res };
     if (!S.slot[k]) { const f = res.find(s => s.left !== 0 && s.arts.length && !s.cut); if (f) S.slot[k] = f.start || 'all'; }
@@ -286,6 +290,7 @@ function groupBasket() {
 
 // ---------- bundle: one price, a time for each part, places from the live slots ----------
 function bundleOn(d) {
+  if (SIM.bundle.parts.length < 2) return null;
   const parts = SIM.bundle.parts.map(byName);
   if (parts.some(p => !p || !AV[p.id]?.[d]?.available)) return null;
   const data = parts.map(p => DAYDATA[p.id + '|' + d]);
@@ -301,7 +306,7 @@ function bundleOn(d) {
     if (f) { S.bpick[k] = f.start; if (f.end) taken.push([mins(f.start), mins(f.end)]); }
   });
   const full = out.reduce((n, x) => n + x.base, 0);
-  return { state: 'ok', parts: out, full, price: Math.round(full * (1 - SIM.bundle.off) * 2) / 2 };
+  return { state: 'ok', parts: out, full, price: SIM.bundle.price || Math.round(full * (1 - SIM.bundle.off) * 2) / 2 };
 }
 
 // ---------- screens ----------
@@ -383,7 +388,7 @@ function productCard(id) {
     const lab = s.cut ? 'Closed' : full ? 'Full' : s.left == null ? 'Open' : s.left <= 5 ? `${s.left} left` : `${s.left} places`;
     const pr = varies && s.arts.length ? ' · ' + money(Math.min(...s.arts.map(a => a.price))) : '';
     return `<button class="chip ${on ? 'on' : ''} ${off ? 'full' : ''}" data-act="slot" data-v="${k}|${s.start}" ${off ? 'disabled' : ''} aria-pressed="${on}"><b>${s.start}</b><small>${lab}${pr}</small></button>`;
-  }).join('')}</div>${anyCut ? `<div class="note">Online sales stop ${SIM.cutoffMin} minutes before each start. ${simTag}</div>` : ''}` : '';
+  }).join('')}</div>${anyCut ? `<div class="note">Online sales stop ${SIM.cutoff[p.name] ?? SIM.cutoffMin} minutes before each start. ${simTag}</div>` : ''}` : '';
   const lim = SIM.limit[p.name];
   let rows = '';
   if (sl) {
@@ -403,7 +408,7 @@ function productCard(id) {
     const selKeys = sl.arts.map(a => `${k}|${cur}|${a.id}`).filter(x => S.qty[x]);
     if (o && selKeys.length) rows += selKeys.map(key => `<fieldset class="opt"><legend>${esc(o.title)} <span class="note" style="font-weight:500">${o.required ? 'required' : 'optional'}</span> ${simTag}</legend>${o.choices.map(c => `<label><input type="radio" name="o${esc(key)}" data-act="opt" data-k="${esc(key)}" value="${c.id}" ${(S.opt[key] || o.choices[0].id) === c.id ? 'checked' : ''}> ${esc(c.name)}<span>${c.add ? '+ ' + money(c.add) + ' each' : 'Included'}</span></label>`).join('')}</fieldset>`).join('');
     const ad = SIM.addon[p.name];
-    if (ad && selKeys.length) rows += selKeys.map(key => { const q = S.qty[key], n = Math.min(S.addon[key] || 0, q); return `<div class="row"><div class="nm">${esc(ad.name)} ${simTag}<small>${money(ad.price)} · joins your ${sl.start || ''} feeding, one per ticket</small></div><button class="step" data-act="addon" data-v="${esc(key)}" data-d="-1" aria-label="One fewer ${esc(ad.name)}" ${n ? '' : 'disabled'}>−</button><span class="qty">${n}</span><button class="step" data-act="addon" data-v="${esc(key)}" data-d="1" aria-label="One more ${esc(ad.name)}" ${n >= q ? 'disabled' : ''}>+</button></div>`; }).join('');
+    if (ad && selKeys.length) rows += selKeys.map(key => { const q = S.qty[key], n = Math.min(S.addon[key] || 0, q); return `<div class="row"><div class="nm">${esc(ad.name)} ${simTag}<small>${money(ad.price)} · joins your ${esc(p.name)}${sl.start ? ' at ' + sl.start : ''}, one per ticket</small></div><button class="step" data-act="addon" data-v="${esc(key)}" data-d="-1" aria-label="One fewer ${esc(ad.name)}" ${n ? '' : 'disabled'}>−</button><span class="qty">${n}</span><button class="step" data-act="addon" data-v="${esc(key)}" data-d="1" aria-label="One more ${esc(ad.name)}" ${n >= q ? 'disabled' : ''}>+</button></div>`; }).join('');
     if (S.pass && SIM.passCovers.includes(p.name)) rows += `<div class="ok">One ticket is covered by your pass. ${simTag}</div>`;
   } else if (timed) rows = `<div class="note">No time left to book on this day.${nextOpen(id, d) ? ` Next available ${short(nextOpen(id, d))}.` : ''}</div>`;
   return `<div class="card prod"><div class="prod-top">${img}<div><h3>${esc(p.name)}</h3>${p.desc ? `<p>${esc(p.desc.slice(0, 160))}${p.desc.length > 160 ? '…' : ''}</p>` : ''}</div>
@@ -416,7 +421,7 @@ function bundleCard() {
   if (b.state === 'loading') return '<div class="skel"></div>';
   const q = S.bund[d] || 0;
   const parts = b.parts.map(x => `<div class="comp"><b>${esc(x.name)}</b><div class="chips" role="group" aria-label="${esc(x.name)} times">${x.slots.map(s => { const on = S.bpick[d + '|' + x.id] === s.start, off = !slotUsable(s); return `<button class="chip ${on ? 'on' : ''} ${off ? 'full' : ''}" data-act="bpick" data-v="${d}|${x.id}|${s.start}" ${off ? 'disabled' : ''} aria-pressed="${on}"><b>${s.start}</b><small>${s.cut ? 'Closed' : s.left === 0 ? 'Full' : s.left == null ? 'Open' : s.left + ' places'}</small></button>`; }).join('')}</div></div>`).join('');
-  return `<div class="card prod simc"><div class="prod-top"><div class="thumb" aria-hidden="true" style="background:var(--sim-soft)"></div><div><h3>${SIM.bundle.name} ${simTag}</h3><p>All three Parrot Paradise experiences in one ticket, ${Math.round(SIM.bundle.off * 100)}% less than booking them apart. Pick a time for each. Times and places are live.</p></div><div class="price">${money(b.price)}<small><s>${money(b.full)}</s></small></div></div>${parts}
+  return `<div class="card prod simc"><div class="prod-top"><div class="thumb" aria-hidden="true" style="background:var(--sim-soft)"></div><div><h3>${SIM.bundle.name} ${simTag}</h3><p>${b.parts.length} experiences in one ticket, ${Math.round((1 - b.price / b.full) * 100)}% less than booking them apart. Pick a time for each. Times and places are live.</p></div><div class="price">${money(b.price)}<small><s>${money(b.full)}</s></small></div></div>${parts}
   <div class="row"><div class="nm">${SIM.bundle.name}<small>${money(b.price)} per person</small></div><button class="step" data-act="bund" data-d="-1" aria-label="One fewer bundle" ${q ? '' : 'disabled'}>−</button><span class="qty">${q}</span><button class="step" data-act="bund" data-d="1" aria-label="One more bundle">+</button></div></div>`;
 }
 

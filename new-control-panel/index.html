@@ -8,305 +8,504 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--g:#14532d;--g-soft:#e7f2ec;--ink:#1c1c1c;--mute:#5d625f;--line:#e4e7e5;--bg:#f6f7f7;--sim:#5b3cc4;--sim-soft:#efeafd;--warn:#fff4e5;--warn-ink:#6b4300;--red:#a8231b}
+:root{--g:#14532d;--g-soft:#e7f2ec;--ink:#1c1c1c;--mute:#5d625f;--line:#e4e7e5;--bg:#f6f7f7;--sim:#5b3cc4;--sim-soft:#efeafd;--warn:#fff4e5;--warn-ink:#6b4300;--red:#a8231b;--blue:#0b4f86;--blue-soft:#e3f0fb}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;-webkit-font-smoothing:antialiased}
 button,input,select{font-family:inherit;font-size:14px}
 button{cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
 :focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+a{color:var(--g)}
 .proto{background:#1c1c1c;color:#fff;font-size:13px;text-align:center;padding:8px 14px;line-height:1.5}
 .proto a{color:#f2b705}
-.top{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+.top{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 20px;flex-wrap:wrap}
 .logo{width:34px;height:34px;border-radius:10px;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 .top h1{font-size:17px;margin:0}
 .top .sp{flex:1}
-.btn{min-height:40px;border-radius:20px;border:1px solid #c7d5cd;background:#fff;color:var(--g);font-weight:600;padding:0 16px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn{min-height:38px;border-radius:19px;border:1px solid #c7d5cd;background:#fff;color:var(--g);font-weight:600;padding:0 14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
 .btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
 .btn.danger{color:var(--red);border-color:#e7c3c0}
-.btn.sm{min-height:34px;padding:0 12px;font-size:13px}
-.wrap{display:flex;flex-wrap:wrap;max-width:1280px;margin:0 auto}
-nav.side{flex:1 1 220px;max-width:240px;padding:18px 12px;display:flex;flex-direction:column;gap:2px}
-nav.side button{text-align:left;border:0;background:transparent;border-radius:10px;padding:10px 12px;font-weight:500;color:#333;display:flex;justify-content:space-between;align-items:center}
+.btn.sm{min-height:32px;padding:0 11px;font-size:13px}
+.wrap{display:flex;flex-wrap:wrap;max-width:1320px;margin:0 auto}
+nav.side{flex:1 1 210px;max-width:230px;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+nav.side button{text-align:left;border:0;background:transparent;border-radius:10px;padding:9px 12px;font-weight:500;color:#333;display:flex;justify-content:space-between;align-items:center;gap:8px}
+nav.side button small{color:var(--mute);font-weight:500}
 nav.side button.on{background:var(--g-soft);color:var(--g);font-weight:700}
 nav.side .grp{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:14px 12px 4px}
-.content{flex:999 1 600px;min-width:0;padding:22px 24px 80px;display:flex;flex-direction:column;gap:18px}
-h2{font-size:24px;margin:0}
-.lead{color:var(--mute);margin:4px 0 0;line-height:1.55;max-width:760px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
-.card h3{margin:0;font-size:16px}
+.content{flex:999 1 620px;min-width:0;padding:20px 22px 80px;display:flex;flex-direction:column;gap:16px}
+h2{font-size:24px;margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lead{color:var(--mute);margin:4px 0 0;line-height:1.55;max-width:780px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.card h3{margin:0;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tbl{width:100%;border-collapse:collapse}
 .tbl th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-.tbl td{padding:10px;border-bottom:1px solid #f0f2f1;vertical-align:middle}
+.tbl td{padding:9px 10px;border-bottom:1px solid #f0f2f1;vertical-align:middle}
 .tbl tr:last-child td{border-bottom:0}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fafbfa}
 .scroll{overflow-x:auto}
 .chip{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;background:#eef1ef;color:#444;white-space:nowrap}
 .chip.on{background:var(--g-soft);color:var(--g)}
 .chip.off{background:#f6e3e1;color:var(--red)}
-.sim{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--sim-soft);color:var(--sim)}
-.live{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:#e3f0fb;color:#0b4f86}
-.sw{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
+.chip.draft{background:#fff1d6;color:#7a4b00}
+.sim{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--sim-soft);color:var(--sim);white-space:nowrap}
+.live{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:var(--blue-soft);color:var(--blue);white-space:nowrap}
+.sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
 .sw input{appearance:none;width:42px;height:24px;border-radius:12px;background:#cfd6d2;position:relative;cursor:pointer;margin:0;flex:none;transition:background .15s}
 .sw input::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:9px;background:#fff;transition:left .15s}
 .sw input:checked{background:var(--g)}
 .sw input:checked::after{left:21px}
-.field{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13px}
-.field input,.field select,.in{height:40px;border-radius:10px;border:1px solid #cdd6d1;padding:0 12px;background:#fff;color:var(--ink)}
-.in.num{width:90px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.ed{background:#fafbfa;border:1px solid #edf0ee;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.note{color:var(--mute);font-size:13px;line-height:1.5}
-.why{background:var(--warn);color:var(--warn-ink);border-radius:12px;padding:12px 14px;line-height:1.55}
-.ok{background:var(--g-soft);color:var(--g);border-radius:12px;padding:12px 14px;line-height:1.55}
-.reason{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0f2f1}
-.reason:last-child{border:0}
-.dotg,.dotr{width:10px;height:10px;border-radius:5px;margin-top:5px;flex:none}
-.dotg{background:#2e8b57}.dotr{background:var(--red)}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c1c1c;color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.f{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:12px;color:#333}
+.f input,.f select,.in,.tbl input,.tbl select,.row>select{height:38px;border-radius:10px;border:1px solid #cdd6d1;padding:0 10px;background:#fff;color:var(--ink);font-weight:500;min-width:0}
+.f input[type=number]{width:110px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.note{color:var(--mute);font-size:13px;line-height:1.5;font-weight:400}
+.why{background:var(--warn);color:var(--warn-ink);border-radius:12px;padding:11px 14px;line-height:1.55}
+.ok{background:var(--g-soft);color:var(--g);border-radius:12px;padding:11px 14px;line-height:1.55}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.picks label{display:flex;gap:7px;align-items:center;border:1px solid #dfe5e2;border-radius:999px;padding:5px 11px;cursor:pointer;font-weight:500;font-size:13px;background:#fff}
+.picks label:has(input:checked){border-color:var(--g);background:var(--g-soft)}
+.picks input{accent-color:var(--g);margin:0}
+.seg{display:inline-flex;border:1px solid #cdd6d1;border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:9px 12px;font-weight:600;color:#444}
+.seg button.on{background:var(--g);color:#fff}
+.back{background:none;border:0;color:var(--g);font-weight:600;padding:0;align-self:flex-start}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0f2f1}
+.check:last-child{border:0}
+.check .d{width:20px;height:20px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;margin-top:1px}
+.d.g{background:#2e8b57}.d.r{background:var(--red)}.d.n{background:#b9c2bd}
+.check b{display:block}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c1c1c;color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.show{opacity:1}
-.stat{display:flex;flex-direction:column;gap:4px}.stat b{font-size:22px}
-.parts{display:flex;flex-wrap:wrap;gap:8px}
-.parts label{display:flex;gap:8px;align-items:center;border:1px solid #dfe5e2;border-radius:999px;padding:6px 12px;cursor:pointer}
-.parts input{accent-color:var(--g)}
-@media (max-width:760px){nav.side{max-width:none;flex-basis:100%;flex-direction:row;overflow-x:auto;padding:10px}nav.side .grp{display:none}nav.side button{white-space:nowrap}.content{padding:16px}}
+.stat{display:flex;flex-direction:column;gap:3px}.stat b{font-size:22px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.map div{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafbfa;line-height:1.5}
+.map b{display:block;margin-bottom:2px}
+.sub{border:1px solid #edf0ee;background:#fafbfa;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.empty{color:var(--mute)}
+@media (max-width:760px){nav.side{max-width:none;flex-basis:100%;flex-direction:row;overflow-x:auto;padding:8px}nav.side .grp{display:none}nav.side button{white-space:nowrap}nav.side button small{display:none}.content{padding:14px}}
 </style>
 </head>
 <body>
-<div class="proto" role="note">Prototype control panel for the Birds Park booking prototype. Changes are saved only in this browser and show up in the <a href="../new-checkout/">booking page</a> after a reload. Nothing is changed in any real system.</div>
+<div class="proto" role="note">Prototype control panel, laid out on the structure of the new product catalogue (its real screens are not designed yet). Changes are saved only in this browser and show in the <a href="../new-checkout/">booking page</a> after a reload. Nothing changes in any real system.</div>
 <div class="top"><div class="logo" aria-hidden="true">BP</div><h1>Birds Park · Control panel</h1><span class="sim">Prototype</span><span class="sp"></span>
-<button class="btn danger sm" data-act="reset">Reset to example settings</button><a class="btn pri" href="../new-checkout/" target="_blank" rel="noopener">Open booking page ↗</a></div>
-<div class="wrap"><nav class="side" id="nav" aria-label="Sections"></nav><main class="content" id="app"><div class="card">Loading the park's products…</div></main></div>
+<button class="btn danger sm" data-act="reset">Reset to example set-up</button><a class="btn pri" href="../new-checkout/" target="_blank" rel="noopener">Open booking page ↗</a></div>
+<div class="wrap"><nav class="side" id="nav" aria-label="Sections"></nav><main class="content" id="app"><div class="card">Loading the park's products, ticket types and times…</div></main></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="../new-checkout/sim.js"></script>
 <script>
 const API = 'https://api.convious.com/api/v1', SLUG = 'birds_park_test';
-let C = BP.load(), PRODUCTS = [], AV = {}, CLOSED = {}, EARLIEST = null, STR = {}, money = n => '£' + Number(n).toFixed(2);
-const UI = { sec: 'products', edit: null, chk: { p: '', d: '' }, chkOut: '' };
-const SECS = [['Catalogue', [['overview', 'Overview'], ['products', 'Products'], ['bundle', 'Bundle'], ['check', 'Why can’t this be booked?']]], ['Selling', [['codes', 'Codes and vouchers'], ['pass', 'Annual pass'], ['groups', 'Groups shop'], ['rules', 'Sales rules']]]];
+let C = null, STR = {}, money = n => '£' + Number(n || 0).toFixed(2);
+const LIVE = { av: {}, closed: {}, earliest: null };
+const UI = { sec: 'overview', id: null, chk: { sf: 'web', p: '', d: '', code: '' }, chkOut: '' };
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
 const TODAY = iso(new Date());
+const YEAR = Number(TODAY.slice(0, 4));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const strip = s => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const cms = k => { if (!k) return ''; const [ns, kk] = k.split(/\.(.+)/); return strip((STR[ns] || {})[kk] || ''); };
-const getJSON = async p => { const r = await fetch(API + p); if (!r.ok) throw new Error(r.status + ''); return r.json(); };
-const long = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); };
-const KEYS = ['category.parrot_paradise', 'category.penguin_island', 'category.poney_ride', 'category.chouette_feeding', 'category.birds_of_prey', 'category.dangerous_snakes', 'category.butterflies', 'category.feed_the_hamster'];
-const simTag = '<span class="sim">Simulated</span>', liveTag = '<span class="live">Live</span>';
+const getJSON = async p => { const r = await fetch(API + p); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+const long = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
+const shortD = s => { if (!s) return '…'; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const uid = p => p + Math.random().toString(36).slice(2, 8);
+const sim = '<span class="sim">Simulated</span>', live = '<span class="live">Live</span>';
+const WEEK = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+const LABEL = {
+  kind: { admission: 'Admission', pass: 'Pass', membership: 'Membership', add_on: 'Add-on', goods: 'Goods', food_and_beverage: 'Food and drink', voucher: 'Gift voucher', donation: 'Donation', fee: 'Fee', bundle: 'Bundle' },
+  state: { draft: 'Draft', active: 'Active', archived: 'Archived' },
+  fulfilment: { none: 'Nothing issued', barcode: 'Barcode ticket', voucher_code: 'Voucher code', pickup: 'Pick up at the park', external: 'Issued by a partner system' },
+  dateChange: { on_request: 'Only on request', self_service: 'Guests change it themselves' },
+  fee: { none: 'No fee', per_ticket: 'Per ticket', per_move: 'Per move' },
+  display: { dropdown: 'Pick one (dropdown)', multiselect: 'Pick several', checkbox: 'Tick to add' },
+  role: { main: 'Main season', period: 'Period (changes hours within a season)' },
+  visit: { own: 'Guests go on their own', accompanied: 'Guided (accompanied)' },
+  periodType: { venue: 'The whole slot (venue)', gate: 'The start time only (gate)' },
+  poolRole: { admission: 'Counts as a visitor', undated_admission: 'Counts as an undated visitor', non_admission: 'Not counted as a visitor' },
+  strategy: { fixed: 'Fixed price', rtp: 'Dynamic price', installments: 'Paid in instalments', open: 'Price typed in at the sale' },
+  adj: { percentage: 'Change by %', absolute: 'Change by £', set: 'Set to £' },
+  channel: { web: 'Website', kiosk: 'Kiosk', pos: 'Till', control_panel: 'Control panel', reseller: 'Reseller', ota: 'Online travel agent', api: 'API', agent: 'AI agent' },
+  access: { public: 'Anyone', link: 'Only with a private link', code: 'Only with an access code', resellers: 'Only chosen resellers' },
+  checkoutMode: { purchase: 'Regular basket', group: 'Group booking, kept apart' },
+  placement: { standard: 'Standard', featured: 'Featured', upsell: 'Upsell', popup_upsell: 'Pop-up upsell', email_upsell: 'Upsell in the email' }
+};
+const opts = (map, v) => Object.entries(map).map(([k, t]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(t)}</option>`).join('');
 
+// ---------- live data, and the example set-up built from it ----------
 async function lists(uuid) {
   const d = await getJSON(`/widget/${SLUG}/lists/${uuid ? uuid + '/' : ''}?position=BEFORE&time_period=${TODAY.slice(0, 7)}`).catch(() => ({}));
   return (d.products_lists || []).filter(c => c.is_enabled && c.show_in_checkout);
 }
-async function boot() {
-  const to = new Date(); to.setDate(to.getDate() + 75);
+const KEYS = ['category.parrot_paradise', 'category.penguin_island', 'category.poney_ride', 'category.chouette_feeding', 'category.birds_of_prey', 'category.dangerous_snakes', 'category.butterflies', 'category.feed_the_hamster'];
+async function loadLive() {
+  const to = plus(75);
   const [cfg, top, ead] = await Promise.all([getJSON(`/accounts/${SLUG}/config/`), lists(null), getJSON(`/accounts/${SLUG}/earliest_available_date/`).catch(() => ({}))]);
-  STR = (cfg.strings && cfg.strings.en) || {}; EARLIEST = ead.earliest_available_date || null;
+  STR = (cfg.strings && cfg.strings.en) || {}; LIVE.earliest = ead.earliest_available_date || null;
   const nf = new Intl.NumberFormat('en-GB', { style: 'currency', currency: (cfg.currency || {}).code || 'GBP' }); money = n => nf.format(Number(n) || 0);
+  const prods = [], cols = [];
   for (const c of top.filter(c => KEYS.includes(c.cms_key))) {
-    const sec = cap(cms(c.cms_key)) || c.cms_key;
     const kids = c.children_type === 'ARTICLES' ? [c] : (await lists(c.uuid)).filter(k => k.children_type === 'ARTICLES');
-    kids.forEach(k => PRODUCTS.push({ id: k.uuid, name: cap(cms(k.cms_key) || k.cms_key), section: c.children_type === 'ARTICLES' ? 'More to explore' : sec }));
+    const colName = c.children_type === 'ARTICLES' ? 'More to explore' : cap(cms(c.cms_key));
+    let col = cols.find(x => x.name === colName); if (!col) cols.push(col = { name: colName, ids: [] });
+    kids.forEach(k => { prods.push({ id: k.uuid, name: cap(cms(k.cms_key) || k.cms_key) }); col.ids.push(k.uuid); });
   }
-  await Promise.all(PRODUCTS.map(async p => {
-    const d = await getJSON(`/accounts/${SLUG}/dated_availability/?date_from=${TODAY}&date_to=${iso(to)}&products_list_id=${p.id}`).catch(() => ({}));
-    AV[p.id] = d.dates || {}; p.open = Object.values(AV[p.id]).filter(v => v.available).length;
-    getJSON(`/cart/${SLUG}/closed_days/?date_from=${TODAY}&date_to=${iso(to)}&product_list_uuid=${p.id}`).then(cd => { CLOSED[p.id] = new Set((cd.closed_days || []).map(x => typeof x === 'string' ? x : (x.date || ''))); }).catch(() => {});
+  await Promise.all(prods.map(async p => {
+    const d = await getJSON(`/accounts/${SLUG}/dated_availability/?date_from=${TODAY}&date_to=${to}&products_list_id=${p.id}`).catch(() => ({}));
+    LIVE.av[p.id] = d.dates || {};
+    getJSON(`/cart/${SLUG}/closed_days/?date_from=${TODAY}&date_to=${to}&product_list_uuid=${p.id}`).then(cd => { LIVE.closed[p.id] = new Set((cd.closed_days || []).map(x => typeof x === 'string' ? x : (x.date || ''))); }).catch(() => {});
+    const first = Object.keys(LIVE.av[p.id]).sort().find(k => LIVE.av[p.id][k].available);
+    p.openDays = Object.values(LIVE.av[p.id]).filter(v => v.available).length;
+    p.variants = []; p.times = []; p.places = null;
+    if (first) {
+      const slots = ((LIVE.av[p.id][first].timeslots || [])[0] || []);
+      p.times = slots.map(s => ({ start: s.startTime.slice(0, 5), end: s.endTime ? s.endTime.slice(0, 5) : null }));
+      const ts = slots[0] ? `&time_slot_start=${slots[0].startTime.slice(0, 5)}${slots[0].endTime ? '&time_slot_end=' + slots[0].endTime.slice(0, 5) : ''}` : '';
+      const a = await getJSON(`/widget/${SLUG}/articles/?event_date=${first}&language=en&cookie=cpseed&list=${p.id}${ts}&type=ARTICLES`).catch(() => ({}));
+      p.variants = (a.articles || []).filter(x => !/booking ?fee|service ?fee|transaction/i.test(x.name)).map(x => ({ id: x.uuid, name: x.name, price: Number(x.price).toFixed(2) }));
+      const av = (a.availability || []).map(g => g.availability); p.places = av.length ? Math.max(...av) : null;
+    }
   }));
-  PRODUCTS.sort((a, b) => (b.open > 0) - (a.open > 0));
-  UI.chk.p = (PRODUCTS.find(p => p.open) || PRODUCTS[0] || {}).name || ''; UI.chk.d = TODAY;
+  return { prods, cols };
+}
+function newProduct(id, name, extra = {}) {
+  return Object.assign({ id, name, kind: 'admission', state: 'active', live: false, fulfilment: 'barcode', variants: [], orderLimits: { min: null, max: null }, salesWindow: { noticeDays: null, horizonDays: null }, dateChange: { dateChange: 'on_request', cutoffHours: null, fee: 'none', feeAmount: null }, visitBookingFor: null, redeemableFor: null, components: [], validity: [], exampleCode: '' }, extra);
+}
+function seed({ prods, cols }) {
+  const L = n => (prods.find(p => p.name === n) || {}).id;
+  const products = prods.map(p => newProduct(p.id, p.name, { live: true, variants: p.variants, dateChange: { dateChange: 'self_service', cutoffHours: 24, fee: 'per_move', feeAmount: '2.00' } }));
+  products.forEach(p => { if (['Lorikeet Landing', 'Chouette feeding'].includes(p.name)) p.orderLimits.max = 6; });
+  const bundle = newProduct('bundle_ppd', 'Parrot Paradise Day', { kind: 'bundle', components: ['Lorikeet Landing', 'Macaw Flight Show', 'Behind the Feathers'].map(L).filter(Boolean), variants: [{ id: 'v_ppd', name: 'Bundle ticket', price: '49.00' }] });
+  const pass = newProduct('pass_annual', 'Annual pass', { kind: 'pass', variants: [{ id: 'v_pass_a', name: 'Adult', price: '89.00' }, { id: 'v_pass_c', name: 'Child', price: '59.00' }] });
+  const gift = newProduct('gift_lorikeet', 'Lorikeet Landing gift voucher', { kind: 'voucher', fulfilment: 'voucher_code', redeemableFor: L('Lorikeet Landing') || null, exampleCode: 'GIFT-LORIKEET', variants: [{ id: 'v_gift', name: 'Gift voucher', price: '11.00' }] });
+  const school = newProduct('school_visit', 'School visit', { orderLimits: { min: 10, max: 120 }, variants: [{ id: 'v_pupil', name: 'Pupil (4 to 16)', price: '6.00' }, { id: 'v_teacher', name: 'Teacher', price: '8.00' }] });
+  products.push(bundle, pass, gift, school);
+  ['Penguin Feeding', 'Lorikeet Landing'].forEach(n => { const p = products.find(x => x.name === n); if (p) p.visitBookingFor = pass.id; });
+  const timed = prods.filter(p => p.times.length);
+  const all = prods.map(p => p.id);
+  return {
+    v: 1, products,
+    optionGroups: [
+      { id: 'og_cup', name: 'Nectar cup', display: 'dropdown', required: true, state: 'set', choices: [{ id: 'reg', name: 'Regular cup', price: '0.00' }, { id: 'lg', name: 'Large cup', price: '1.50' }], productIds: [L('Lorikeet Landing')].filter(Boolean) },
+      { id: 'og_photo', name: 'Your photos', display: 'dropdown', required: true, state: 'set', choices: [{ id: 'dig', name: 'Digital photos', price: '0.00' }, { id: 'album', name: 'Digital photos and a printed album', price: '12.00' }], productIds: [L('Penguin Photo Session')].filter(Boolean) },
+      { id: 'og_fish', name: 'Extras', display: 'checkbox', required: false, state: 'set', choices: [{ id: 'fish', name: 'Bucket of fish', price: '3.00' }], productIds: [L('Penguin Feeding')].filter(Boolean) }
+    ],
+    seasons: [
+      { id: 'season_main', name: `Main season ${YEAR}–${String(YEAR + 1).slice(2)}`, role: 'main', state: 'planned', dateFrom: YEAR + '-01-01', dateTo: (YEAR + 1) + '-12-31', openingHours: '10:00-17:00', productIds: [...all, bundle.id, pass.id, gift.id, school.id] },
+      { id: 'season_xmas', name: 'Christmas holidays', role: 'period', state: 'planned', dateFrom: YEAR + '-12-19', dateTo: (YEAR + 1) + '-01-03', openingHours: '10:00-16:00', productIds: [] }
+    ],
+    schedules: cols.map((c, i) => ({ id: 'sch_' + i, name: c.name + ' times', visit: /pon/i.test(c.name) ? 'accompanied' : 'own', cutoffMinutes: 30, salesCloseTime: '', productIds: c.ids.filter(id => timed.some(t => t.id === id)) })).filter(s => s.productIds.length),
+    pools: prods.filter(p => p.places != null).map(p => ({ id: 'pool_' + p.id.slice(0, 8), name: p.name + ' places', periodType: 'venue', role: 'non_admission', defaultCapacity: p.places, productIds: [p.id], rules: [] })),
+    pricePlans: products.map(p => ({ id: 'plan_' + p.id.slice(0, 8), productId: p.id, strategy: 'fixed', exceptions: [] })),
+    storefronts: [
+      { id: 'web', name: 'Website', channel: 'web', access: 'public', accessKey: '', state: 'live', discountCodes: 'accepted', payAtVenue: 'allowed', checkoutMode: 'purchase', listings: [...all, bundle.id, gift.id],
+        collections: cols.map((c, i) => ({ id: 'col_' + i, name: c.name, hidden: false, placements: [...(/parrot/i.test(c.name) ? [{ productId: bundle.id, placement: 'featured' }] : []), ...c.ids.map(id => ({ productId: id, placement: 'standard' }))] })) },
+      { id: 'schools', name: 'Schools and groups', channel: 'web', access: 'code', accessKey: 'SCHOOL24', state: 'live', discountCodes: 'not_accepted', payAtVenue: 'allowed', checkoutMode: 'group', listings: [school.id], collections: [{ id: 'col_school', name: 'School visits', hidden: false, placements: [{ productId: school.id, placement: 'standard' }] }] }
+    ],
+    discounts: [{ id: 'disc_winter', code: 'WINTER10', type: 'percentage', value: '10', covers: 'cart', validFrom: TODAY, validTo: (YEAR + 1) + '-02-28', state: 'active' }],
+    extras: { teacherFreePer: 10 }
+  };
+}
+let SEEDINFO = null;
+const refreshLive = () => C.products.forEach(p => { const s = SEEDINFO.prods.find(x => x.id === p.id); if (s) { p.openDays = s.openDays; p.times = s.times; if (!p.variants.length) p.variants = s.variants; } });
+async function boot() {
+  SEEDINFO = await loadLive();
+  C = BP.catalog() || seed(SEEDINFO);
+  refreshLive(); // live facts are read again on every load; the set-up is kept
+  UI.chk.p = (C.products.find(p => p.live && p.openDays) || C.products[0]).id; UI.chk.d = TODAY;
   render();
 }
 
-const save = (msg = 'Saved. Reload the booking page to see it.') => { BP.save(C); const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(save.t); save.t = setTimeout(() => t.classList.remove('show'), 2200); };
-const names = () => PRODUCTS.map(p => p.name);
-const sw = (act, on, label, extra = '') => `<label class="sw"><input type="checkbox" data-act="${act}" ${extra} ${on ? 'checked' : ''}> ${label}</label>`;
+// ---------- helpers ----------
+const prod = id => C.products.find(p => p.id === id);
+const pname = id => (prod(id) || {}).name || 'Removed product';
+const web = () => C.storefronts.find(s => s.id === 'web');
+const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); };
+const save = (m = 'Saved. Reload the booking page to see it.') => { BP.saveCatalog(C); toast(m); };
+const find = (col, id) => (C[col] || []).find(x => x.id === id);
+function setPath(o, path, v) { const k = path.split('.'); let x = o; for (let i = 0; i < k.length - 1; i++) x = x[k[i]]; x[k[k.length - 1]] = v; }
+function getPath(o, path) { return path.split('.').reduce((x, k) => x == null ? x : x[k], o); }
+// data-b="collection|id|path" binds one input; data-m="collection|id|path" toggles its value in a list
+const inp = (b, v, t = 'text', extra = '') => `<input data-b="${b}" data-t="${t === 'num' ? 'num' : 'text'}" type="${t === 'num' ? 'number' : t}" value="${esc(v ?? '')}" ${extra}>`;
+const pick = (b, map, v) => `<select data-b="${b}" data-t="text">${opts(map, v)}</select>`;
+const many = (b, items, chosen) => `<div class="picks">${items.map(([v, t]) => `<label><input type="checkbox" data-m="${b}" value="${esc(v)}" ${chosen.includes(v) ? 'checked' : ''}> ${esc(t)}</label>`).join('') || '<span class="empty">Nothing to pick.</span>'}</div>`;
+const sw = (b, on, label) => `<label class="sw"><input type="checkbox" data-b="${b}" data-t="bool" ${on ? 'checked' : ''}> ${label}</label>`;
+const stateChip = s => `<span class="chip ${s === 'active' || s === 'live' ? 'on' : s === 'draft' || s === 'off' ? 'draft' : 'off'}">${esc(s === 'live' ? 'Live' : s === 'off' ? 'Off' : LABEL.state[s] || cap(s))}</span>`;
+const products = f => C.products.filter(f || (() => true)).map(p => [p.id, p.name]);
 
 // ---------- sections ----------
+const SECS = [
+  [null, [['overview', 'Overview']]],
+  ['Catalogue', [['products', 'Products', () => C.products.length], ['options', 'Option groups', () => C.optionGroups.filter(g => g.state !== 'archived').length]]],
+  ['Calendar', [['seasons', 'Seasons', () => C.seasons.filter(s => s.state !== 'removed').length], ['schedules', 'Schedules', () => C.schedules.length], ['capacity', 'Capacity', () => C.pools.length]]],
+  ['Pricing', [['prices', 'Price plans', () => C.pricePlans.length]]],
+  ['Selling', [['storefronts', 'Storefronts', () => C.storefronts.length], ['discounts', 'Discounts', () => C.discounts.filter(d => d.state === 'active').length]]],
+  ['Check', [['check', 'Is it for sale?']]]
+];
+
 function secOverview() {
-  const shown = PRODUCTS.filter(p => p.open && !C.hidden.includes(p.name)).length;
-  const items = [['Products on sale', shown + ' of ' + PRODUCTS.length], ['Bundle', C.bundle.on ? 'On' : 'Off'], ['Codes', C.codesOn ? Object.keys(C.codes).length + ' active' : 'Off'], ['Annual pass', C.passOn ? C.passCovers.length + ' included' : 'Off'], ['Groups shop', C.group.on ? 'Code ' + C.group.code : 'Off'], ['Pay at the park', C.payAtVenue ? 'Allowed' : 'Off']];
-  return `<div><h2>Overview</h2><p class="lead">Everything the booking page sells, in one place. Times, places and prices come live from the park's shop; the selling features are simulated and saved only in this browser.</p></div>
-  <div class="card"><div class="grid">${items.map(([k, v]) => `<div class="stat"><span class="note">${k}</span><b>${esc(v)}</b></div>`).join('')}</div></div>
-  <div class="card"><h3>Try it</h3><div class="note">Change something here, for example switch off the bundle or set the pupil price to ${money(5)}, then reload the <a href="../new-checkout/" target="_blank" rel="noopener">booking page</a>. ${BP.changed() ? '<b>Your own settings are active.</b>' : 'You are on the example settings.'}</div></div>`;
+  const w = web();
+  const stats = [['Products', C.products.filter(p => p.state === 'active').length + ' active'], ['On the website', w.listings.length + ' listed'], ['Seasons', C.seasons.filter(s => s.state !== 'removed').length], ['Schedules', C.schedules.length], ['Storefronts', C.storefronts.filter(s => s.state === 'live').length + ' live'], ['Discounts', C.discounts.filter(d => d.state === 'active').length + ' active']];
+  return `<div><h2>Overview</h2><p class="lead">This prototype is laid out the way the new product catalogue is built: what you sell (products and their ticket types), when (seasons and schedules), how many (capacity), at what price (price plans) and where (storefronts). Times, places and base prices come live from the park's shop; everything you change is simulated.</p></div>
+  <div class="card"><div class="grid">${stats.map(([k, v]) => `<div class="stat"><span class="note">${k}</span><b>${esc(v)}</b></div>`).join('')}</div></div>
+  <div class="card"><h3>How the pieces fit</h3><div class="map">
+  <div><b>Product</b>What a guest buys, of one kind: admission, pass, bundle, gift voucher, add-on… Its ticket types (adult, child) are what is priced, scheduled and counted.</div>
+  <div><b>Option group</b>A question asked with a ticket, like "Nectar cup: regular or large". Attach it to any products.</div>
+  <div><b>Season</b>When products are on sale and the opening hours. A period inside a season can change the hours.</div>
+  <div><b>Schedule</b>The time slots ticket types are booked in, and when online sales stop before a start.</div>
+  <div><b>Capacity</b>Pools of places that ticket types draw on, with rules that lower the limit on chosen days.</div>
+  <div><b>Price plan</b>A product's price, with exceptions for dates and weekdays.</div>
+  <div><b>Storefront</b>A shop: the website, a private schools shop, a kiosk, a reseller. It lists products, groups them into collections and sets how guests pay.</div>
+  <div><b>Is it for sale?</b>Every check, in order, that decides whether a ticket can be bought on a day, and how its price is made.</div></div></div>
+  <div class="card"><h3>Try it</h3><div class="note">Change something, for example close Lorikeet Landing on a day under Products, or add a +20% weekend exception under Price plans, then reload the <a href="../new-checkout/" target="_blank" rel="noopener">booking page</a>. ${BP.changed() ? '<b>Your own set-up is active.</b>' : 'You are on the example set-up.'}</div></div>`;
 }
 
 function secProducts() {
-  const rows = PRODUCTS.map((p, i) => {
-    const hid = C.hidden.includes(p.name), o = C.options[p.name], a = C.addon[p.name];
-    const state = !p.open ? '<span class="chip">No open days</span>' : hid ? '<span class="chip off">Hidden</span>' : '<span class="chip on">On sale</span>';
-    return `<tr><td><b>${esc(p.name)}</b><div class="note">${esc(p.section)}</div></td><td>${state}</td><td>${p.open} ${liveTag}</td>
-    <td>${sw('hide', !hid, '', `data-i="${i}" aria-label="Show ${esc(p.name)} in the booking page"`)}</td>
-    <td><input class="in num" type="number" min="0" max="50" data-act="limit" data-i="${i}" value="${C.limit[p.name] || ''}" placeholder="None" aria-label="Limit per booking for ${esc(p.name)}"></td>
-    <td><input type="checkbox" data-act="passinc" data-i="${i}" ${C.passCovers.includes(p.name) ? 'checked' : ''} aria-label="${esc(p.name)} included in the annual pass" style="width:18px;height:18px;accent-color:var(--g)"></td>
-    <td><button class="btn sm" data-act="edit" data-i="${i}">${o || a ? 'Edit extras' : 'Add extras'}</button><div class="note">${o ? esc(o.title) : ''}${o && a ? ' · ' : ''}${a ? esc(a.name) : ''}</div></td></tr>
-    ${UI.edit === i ? `<tr><td colspan="7">${editor(p)}</td></tr>` : ''}`;
-  }).join('');
-  return `<div><h2>Products</h2><p class="lead">One product per experience, with its ticket types. Switch a product off, set a limit per booking across its ticket types, include it in the annual pass, or add choices and add-ons. ${simTag}</p></div>
-  <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>Product</th><th>Status</th><th>Open days, next 75</th><th>Show</th><th>Max per booking</th><th>In pass</th><th>Choices and add-ons</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  if (UI.id && prod(UI.id)) return productDetail(prod(UI.id));
+  const rows = C.products.map(p => `<tr class="click" data-act="open" data-v="${p.id}"><td><b>${esc(p.name)}</b> ${p.live ? live : sim}</td><td>${esc(LABEL.kind[p.kind])}</td><td>${stateChip(p.state)}</td><td>${p.variants.length}</td><td>${p.live ? (p.openDays || 0) : '–'}</td><td>${C.storefronts.filter(s => s.listings.includes(p.id)).map(s => esc(s.name)).join(', ') || '<span class="empty">Not listed</span>'}</td></tr>`).join('');
+  return `<div><h2>Products</h2><p class="lead">Each product has a kind and one or more ticket types. Open one to set its limits, sales window, date changes, closed days and what it is linked to.</p></div>
+  <div class="card"><div class="row"><label class="f">New product<input id="newname" placeholder="Name"></label><label class="f">Kind<select id="newkind">${opts(LABEL.kind, 'admission')}</select></label><button class="btn pri" data-act="newprod">Create as draft</button></div></div>
+  <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>Product</th><th>Kind</th><th>State</th><th>Ticket types</th><th>Open days (next 75)</th><th>Listed on</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
-function editor(p) {
-  const o = C.options[p.name], a = C.addon[p.name];
-  const ch = o ? o.choices.map((c, j) => `<div class="row"><input class="in" data-act="chname" data-j="${j}" value="${esc(c.name)}" aria-label="Choice name"><span class="note">+ £</span><input class="in num" type="number" step="0.5" min="0" data-act="chadd" data-j="${j}" value="${c.add}" aria-label="Extra price"><button class="btn sm danger" data-act="chdel" data-j="${j}" ${o.choices.length < 3 ? 'disabled' : ''}>Remove</button></div>`).join('') : '';
-  return `<div class="ed"><b>Ticket choices for ${esc(p.name)}</b>
-  ${o ? `<div class="row"><label class="field" style="flex:1">Question shown to the guest<input data-act="otitle" value="${esc(o.title)}"></label>${sw('oreq', o.required, 'Guest must choose')}</div>${ch}<div class="row"><button class="btn sm" data-act="chnew">Add a choice</button><button class="btn sm danger" data-act="odel">Remove choices</button></div>`
-  : `<div class="row"><span class="note">No choices yet.</span><button class="btn sm" data-act="onew">Add a question with choices</button></div>`}
-  <b>Add-on that joins each ticket</b>
-  ${a ? `<div class="row"><label class="field">Name<input data-act="aname" value="${esc(a.name)}"></label><label class="field">Price<input type="number" step="0.5" min="0" data-act="aprice" value="${a.price}"></label><button class="btn sm danger" data-act="adel" style="align-self:flex-end">Remove add-on</button></div>`
-  : `<div class="row"><span class="note">No add-on.</span><button class="btn sm" data-act="anew">Add an add-on</button></div>`}
-  <div><button class="btn sm pri" data-act="close">Done</button></div></div>`;
-}
-
-function secBundle() {
-  const b = C.bundle;
-  return `<div><h2>Bundle</h2><p class="lead">Sell several experiences as one ticket. The guest picks a time for each part, from the live times. ${simTag}</p></div>
-  <div class="card">${sw('bon', b.on, 'Sell the bundle')}
-  <div class="row"><label class="field" style="flex:1 1 260px">Name<input data-act="bname" value="${esc(b.name)}"></label><label class="field">Discount on the parts (%)<input type="number" min="0" max="90" data-act="boff" value="${Math.round(b.off * 100)}"></label></div>
-  <div class="field">Parts<div class="parts">${names().map((n, i) => `<label><input type="checkbox" data-act="bpart" data-i="${i}" ${b.parts.includes(n) ? 'checked' : ''}> ${esc(n)}</label>`).join('')}</div></div>
-  <div class="note">The bundle shows on days when every part is open. ${b.parts.length < 2 ? '<b>Pick at least two parts.</b>' : ''}</div>
-  ${(() => { const bad = b.parts.filter(n => C.hidden.includes(n) || !(PRODUCTS.find(p => p.name === n) || {}).open); return b.on && bad.length ? `<div class="why">The bundle is not showing on the booking page: ${bad.map(esc).join(', ')} ${bad.length > 1 ? 'are' : 'is'} switched off or has no open days.</div>` : ''; })()}</div>`;
+function productDetail(p) {
+  const b = `products|${p.id}|`;
+  const variants = p.variants.map((v, i) => `<tr><td>${p.live ? esc(v.name) : inp(b + `variants.${i}.name`, v.name)}</td><td>${p.live ? money(v.price) + ' ' + live : inp(b + `variants.${i}.price`, v.price, 'num', 'step="0.5" min="0" style="width:110px"')}</td><td>${p.live ? '' : `<button class="btn sm danger" data-act="delvar" data-i="${i}" ${p.variants.length < 2 ? 'disabled' : ''}>Remove</button>`}</td></tr>`).join('') || '<tr><td colspan="3" class="empty">No ticket types found for the next 75 days.</td></tr>';
+  const passes = C.products.filter(x => x.kind === 'pass');
+  const groups = C.optionGroups.filter(g => g.state !== 'archived');
+  const ex = p.validity.map((v, i) => `<tr><td>${inp(b + `validity.${i}.dateFrom`, v.dateFrom, 'date')}</td><td>${inp(b + `validity.${i}.dateTo`, v.dateTo, 'date')}</td><td>${pick(b + `validity.${i}.valid`, { false: 'Closed', true: 'Open' }, String(v.valid))}</td><td><button class="btn sm danger" data-act="delval" data-i="${i}">Remove</button></td></tr>`).join('');
+  return `<button class="back" data-act="close">‹ All products</button>
+  <div><h2>${esc(p.name)} ${p.live ? live : sim} ${stateChip(p.state)}</h2><p class="lead">${esc(LABEL.kind[p.kind])} · ${esc(LABEL.fulfilment[p.fulfilment])}</p></div>
+  <div class="card"><div class="row"><span class="seg">${['draft', 'active', 'archived'].map(s => `<button data-act="pstate" data-v="${s}" class="${p.state === s ? 'on' : ''}">${LABEL.state[s]}</button>`).join('')}</span>
+  <label class="f">Name${inp(b + 'name', p.name, 'text', p.live ? 'disabled' : '')}</label><label class="f">Kind${pick(b + 'kind', LABEL.kind, p.kind)}</label><label class="f">What the guest gets${pick(b + 'fulfilment', LABEL.fulfilment, p.fulfilment)}</label></div>
+  ${p.live ? '<div class="note">Name, ticket types and base prices come from the live shop and are read-only here.</div>' : ''}</div>
+  <div class="card"><h3>Ticket types</h3><div class="scroll"><table class="tbl"><thead><tr><th>Ticket type</th><th>Base price</th><th></th></tr></thead><tbody>${variants}</tbody></table></div>${p.live ? '' : '<div><button class="btn sm" data-act="addvar">Add a ticket type</button></div>'}</div>
+  ${p.kind === 'bundle' ? `<div class="card"><h3>What the bundle contains</h3>${many(b + 'components', products(x => x.live), p.components)}<div class="note">One of each, at the bundle's price (its first ticket type). The guest picks a time for each part.</div></div>` : ''}
+  ${p.kind === 'voucher' ? `<div class="card"><h3>What the voucher is for</h3><div class="row"><label class="f">Can be swapped for<select data-b="${b}redeemableFor" data-t="text"><option value="">Nothing yet</option>${C.products.filter(x => x.live).map(x => `<option value="${x.id}" ${x.id === p.redeemableFor ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label><label class="f">Example code to try${inp(b + 'exampleCode', p.exampleCode)}</label></div><div class="note">Real voucher codes are issued one by one when a voucher is sold; the example code stands for one of them.</div></div>` : ''}
+  <div class="card"><h3>Order limits and sales window</h3><div class="row">
+  <label class="f">Minimum per order${inp(b + 'orderLimits.min', p.orderLimits.min, 'num', 'min="0"')}</label><label class="f">Maximum per order${inp(b + 'orderLimits.max', p.orderLimits.max, 'num', 'min="0"')}</label>
+  <label class="f">Book at least … days ahead${inp(b + 'salesWindow.noticeDays', p.salesWindow.noticeDays, 'num', 'min="0"')}</label><label class="f">On sale up to … days ahead${inp(b + 'salesWindow.horizonDays', p.salesWindow.horizonDays, 'num', 'min="0"')}</label></div>
+  <div class="note">Limits count every ticket type together. Leave a box empty for no limit.</div></div>
+  <div class="card"><h3>Date changes</h3><div class="row"><label class="f">Who changes the date${pick(b + 'dateChange.dateChange', LABEL.dateChange, p.dateChange.dateChange)}</label><label class="f">Up to … hours before${inp(b + 'dateChange.cutoffHours', p.dateChange.cutoffHours, 'num', 'min="0"')}</label><label class="f">Fee${pick(b + 'dateChange.fee', LABEL.fee, p.dateChange.fee)}</label><label class="f">Fee amount (£)${inp(b + 'dateChange.feeAmount', p.dateChange.feeAmount, 'num', 'step="0.5" min="0"')}</label></div></div>
+  <div class="card"><h3>Validity exceptions</h3><div class="note">Close (or reopen) this product on chosen dates, on top of its seasons.</div>
+  ${ex ? `<div class="scroll"><table class="tbl"><thead><tr><th>From</th><th>To</th><th>Effect</th><th></th></tr></thead><tbody>${ex}</tbody></table></div>` : ''}<div><button class="btn sm" data-act="addval">Add an exception</button></div></div>
+  ${p.kind !== 'pass' && passes.length ? `<div class="card"><h3>Pass holders</h3><div class="row"><label class="f">Pass holders book this with<select data-b="${b}visitBookingFor" data-t="text"><option value="">No pass</option>${passes.map(x => `<option value="${x.id}" ${x.id === p.visitBookingFor ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label></div><div class="note">They pick a time slot and their pass covers one ticket.</div></div>` : ''}
+  <div class="card"><h3>Option groups</h3>${many(`products|${p.id}|@groups`, groups.map(g => [g.id, g.name]), groups.filter(g => g.productIds.includes(p.id)).map(g => g.id))}<div class="note">Edit the questions themselves under Option groups.</div></div>`;
 }
 
-function secCodes() {
-  const rows = Object.entries(C.codes).map(([c, x]) => `<tr><td><b>${esc(c)}</b></td><td>${x.kind === 'gift' ? 'Gift voucher' : 'Discount'}</td><td>${x.kind === 'gift' ? 'One ' + esc(x.covers) + ' ticket' : x.pct + '% off the basket'}</td><td><button class="btn sm danger" data-act="cdel" data-v="${esc(c)}">Remove</button></td></tr>`).join('');
-  return `<div><h2>Codes and vouchers</h2><p class="lead">A gift voucher stands for one ticket of a product; a discount takes a share off the basket. ${simTag}</p></div>
-  <div class="card">${sw('con', C.codesOn, 'Accept codes on the booking page')}
-  <div class="scroll"><table class="tbl"><thead><tr><th>Code</th><th>Type</th><th>What it does</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="4" class="note">No codes.</td></tr>'}</tbody></table></div></div>
-  <div class="card"><h3>New code</h3><div class="row">
-  <label class="field">Code<input id="ncode" placeholder="SPRING20" style="text-transform:uppercase"></label>
-  <label class="field">Type<select id="nkind"><option value="discount">Discount</option><option value="gift">Gift voucher</option></select></label>
-  <label class="field">Discount (%)<input id="npct" type="number" min="1" max="100" value="20"></label>
-  <label class="field">Voucher for<select id="ncov">${names().map(n => `<option>${esc(n)}</option>`).join('')}</select></label>
-  <button class="btn pri" data-act="cadd" style="align-self:flex-end">Create</button></div><div id="cmsg"></div></div>`;
+function secOptions() {
+  const card = g => { const b = `optionGroups|${g.id}|`; return `<div class="card"><div class="row"><label class="f" style="flex:1 1 200px">Question shown to the guest${inp(b + 'name', g.name)}</label><label class="f">How it is asked${pick(b + 'display', LABEL.display, g.display)}</label><div style="padding-bottom:8px">${sw(b + 'required', g.required, 'Guest must answer')}</div><button class="btn sm danger" data-act="archog" data-v="${g.id}">Archive</button></div>
+  <div class="sub"><b>Choices</b>${g.choices.map((c, i) => `<div class="row"><label class="f" style="flex:1 1 200px">Choice${inp(b + `choices.${i}.name`, c.name)}</label><label class="f">Extra price (£)${inp(b + `choices.${i}.price`, c.price, 'num', 'step="0.5" min="0"')}</label><button class="btn sm danger" data-act="delch" data-v="${g.id}" data-i="${i}" ${g.choices.length < 2 ? 'disabled' : ''}>Remove</button></div>`).join('')}<div><button class="btn sm" data-act="addch" data-v="${g.id}">Add a choice</button></div></div>
+  <div><b>Attached to</b>${many(b + 'productIds', products(x => x.kind !== 'bundle'), g.productIds)}</div>
+  <div class="note">${g.display === 'checkbox' && !g.required ? 'The booking page offers its first choice as an extra the guest can add, one per ticket.' : 'The booking page asks this for each ticket line.'}</div></div>`; };
+  return `<div><h2>Option groups</h2><p class="lead">Questions asked with a ticket, each choice with its own extra price. One group can be attached to many products. ${sim}</p></div>
+  ${C.optionGroups.filter(g => g.state !== 'archived').map(card).join('')}<div><button class="btn pri" data-act="newog">New option group</button></div>`;
 }
 
-function secPass() {
-  return `<div><h2>Annual pass</h2><p class="lead">Pass holders book a time slot for included experiences; one ticket of each is covered. Any number like PASS-2041 works in this prototype. ${simTag}</p></div>
-  <div class="card">${sw('pon', C.passOn, 'Let pass holders book with their pass')}
-  <div class="field">Included experiences<div class="parts">${names().map((n, i) => `<label><input type="checkbox" data-act="passinc" data-i="${i}" ${C.passCovers.includes(n) ? 'checked' : ''}> ${esc(n)}</label>`).join('')}</div></div></div>`;
+function secSeasons() {
+  const card = s => { const b = `seasons|${s.id}|`; const started = s.dateFrom <= TODAY; return `<div class="card"><div class="row"><label class="f" style="flex:1 1 200px">Name${inp(b + 'name', s.name)}</label><label class="f">Type${pick(b + 'role', LABEL.role, s.role)}</label><label class="f">From${inp(b + 'dateFrom', s.dateFrom, 'date', started ? 'disabled' : '')}</label><label class="f">To${inp(b + 'dateTo', s.dateTo, 'date')}</label><label class="f">Opening hours${inp(b + 'openingHours', s.openingHours, 'text', 'placeholder="10:00-17:00"')}</label><button class="btn sm danger" data-act="delseason" data-v="${s.id}">Remove</button></div>
+  ${started ? '<div class="note">This season has started, so its first day can no longer move.</div>' : ''}
+  ${s.role === 'main' ? `<div><b>Products on sale in this season</b>${many(b + 'productIds', products(), s.productIds)}</div>` : '<div class="note">A period changes the opening hours inside a main season. It does not decide what is on sale.</div>'}</div>`; };
+  return `<div><h2>Seasons</h2><p class="lead">A product can only be sold on a day inside a main season that includes it. ${sim}</p></div>
+  ${C.seasons.filter(s => s.state !== 'removed').map(card).join('')}<div><button class="btn pri" data-act="newseason">New season</button></div>
+  <div class="note">On the booking page, a day outside every season shows as "Outside the season" for that product.</div>`;
 }
 
-function secGroups() {
-  const g = C.group;
-  return `<div><h2>Groups shop</h2><p class="lead">A private shop for schools and groups, opened with an access code. Group bookings never share a basket with regular tickets. ${simTag}</p></div>
-  <div class="card">${sw('gon', g.on, 'Open the groups shop')}
-  <div class="grid"><label class="field">Access code<input data-act="gcode" value="${esc(g.code)}" style="text-transform:uppercase"></label>
-  <label class="field">Price per pupil (£)<input type="number" step="0.5" min="0" data-act="gnum" data-k="pupil" value="${g.pupil}"></label>
-  <label class="field">Price per extra teacher (£)<input type="number" step="0.5" min="0" data-act="gnum" data-k="teacher" value="${g.teacher}"></label>
-  <label class="field">One teacher free per … pupils<input type="number" min="1" data-act="gnum" data-k="per" value="${g.per}"></label>
-  <label class="field">Minimum pupils<input type="number" min="1" data-act="gnum" data-k="min" value="${g.min}"></label></div>
-  <div class="note">Example: 25 pupils and 3 teachers = ${money(25 * g.pupil + Math.max(0, 3 - Math.floor(25 / g.per)) * g.teacher)}.</div></div>`;
+function secSchedules() {
+  const card = s => { const b = `schedules|${s.id}|`; return `<div class="card"><div class="row"><label class="f" style="flex:1 1 200px">Name${inp(b + 'name', s.name)}</label><label class="f">Visit${pick(b + 'visit', LABEL.visit, s.visit)}</label><label class="f">Online sales stop … minutes before a start${inp(b + 'cutoffMinutes', s.cutoffMinutes, 'num', 'min="0"')}</label></div>
+  <div><b>Products on this schedule</b>${many(b + 'productIds', products(x => x.live && (x.times || []).length), s.productIds)}</div>
+  <div class="sub"><b>Time slots ${live}</b>${s.productIds.map(id => `<div class="note"><b style="display:inline;color:var(--ink)">${esc(pname(id))}</b>: ${((prod(id) || {}).times || []).map(t => t.start + (t.end ? '–' + t.end : '')).join(', ') || 'none'}</div>`).join('') || '<span class="empty">No products.</span>'}</div></div>`; };
+  return `<div><h2>Schedules</h2><p class="lead">The time slots ticket types are booked in. The slots are read from the live shop; the cut-off is simulated and changes the booking page.</p></div>${C.schedules.map(card).join('')}`;
 }
 
-function secRules() {
-  return `<div><h2>Sales rules</h2><p class="lead">How and until when guests can book, pay and change. ${simTag}</p></div>
-  <div class="card"><h3>Payment</h3>${sw('venue', C.payAtVenue, 'Guests may choose to pay at the park')}</div>
-  <div class="card"><h3>Online sales stop before a start time</h3><div class="row"><input class="in num" type="number" min="0" max="600" data-act="cut" value="${C.cutoffMin}" aria-label="Minutes before start"> <span>minutes before each start time</span></div></div>
-  <div class="card"><h3>Guests changing their own date</h3>${sw('mon', C.moveOn, 'Allow it')}
-  <div class="row"><span>Up to</span><input class="in num" type="number" min="0" data-act="mhours" value="${C.moveHours}" aria-label="Hours before the visit"><span>hours before the visit, for</span><input class="in num" type="number" step="0.5" min="0" data-act="mfee" value="${C.moveFee}" aria-label="Fee per move"><span>£ per move</span></div></div>`;
+function secCapacity() {
+  const card = p => { const b = `pools|${p.id}|`; return `<div class="card"><div class="row"><label class="f" style="flex:1 1 200px">Pool${inp(b + 'name', p.name)}</label><label class="f">A place is taken for${pick(b + 'periodType', LABEL.periodType, p.periodType)}</label><label class="f">Visitor counting${pick(b + 'role', LABEL.poolRole, p.role)}</label><label class="f">Places per slot ${live}<input value="${p.defaultCapacity ?? ''}" disabled></label></div>
+  <div><b>Drawn on by</b>${many(b + 'productIds', products(x => x.live), p.productIds)}</div>
+  <div class="sub"><b>Capacity rules</b> <span class="note">A lower limit on chosen days. Places already sold stay live.</span>
+  ${p.rules.map((r, i) => `<div class="row"><label class="f">Limit${inp(b + `rules.${i}.capacity`, r.capacity, 'num', 'min="0"')}</label><label class="f">From${inp(b + `rules.${i}.dateFrom`, r.dateFrom, 'date')}</label><label class="f">To${inp(b + `rules.${i}.dateTo`, r.dateTo, 'date')}</label><button class="btn sm danger" data-act="delrule" data-v="${p.id}" data-i="${i}">Remove</button></div>${many(b + `rules.${i}.weekdays`, WEEK.map(w => [w, cap(w).slice(0, 3)]), r.weekdays || [])}`).join('')}
+  <div><button class="btn sm" data-act="addrule" data-v="${p.id}">Add a rule</button></div></div></div>`; };
+  return `<div><h2>Capacity</h2><p class="lead">Pools of places that ticket types draw on. "The whole slot" holds a place for the slot's full length, so overlapping slots share it; "the start time only" holds it just at the start. ${sim}</p></div>${C.pools.map(card).join('')}`;
 }
 
-// Why can't this be booked: the checks the booking page makes, in order, for one product and day
+function secPrices() {
+  const card = pl => { const p = prod(pl.productId); if (!p) return ''; const b = `pricePlans|${pl.id}|`; return `<div class="card"><h3>${esc(p.name)} ${p.live ? live : sim}</h3><div class="row"><label class="f">How it is priced${pick(b + 'strategy', LABEL.strategy, pl.strategy)}</label><div class="note" style="padding-bottom:8px">Base: ${p.variants.map(v => esc(v.name) + ' ' + money(v.price)).join(' · ') || 'none'}</div></div>
+  <div class="sub"><b>Exceptions</b> <span class="note">Applied in order on matching days. No dates means every day; no weekdays means every weekday.</span>${pl.exceptions.map((x, i) => `<div class="row"><label class="f">Change${pick(b + `exceptions.${i}.type`, LABEL.adj, x.type)}</label><label class="f">Value${inp(b + `exceptions.${i}.value`, x.value, 'num', 'step="0.5"')}</label><label class="f">From${inp(b + `exceptions.${i}.dateFrom`, x.dateFrom, 'date')}</label><label class="f">To${inp(b + `exceptions.${i}.dateTo`, x.dateTo, 'date')}</label><button class="btn sm danger" data-act="delpx" data-v="${pl.id}" data-i="${i}">Remove</button></div>${many(b + `exceptions.${i}.weekdays`, WEEK.map(w => [w, cap(w).slice(0, 3)]), x.weekdays || [])}`).join('')}
+  <div><button class="btn sm" data-act="addpx" data-v="${pl.id}">Add an exception</button></div></div></div>`; };
+  return `<div><h2>Price plans</h2><p class="lead">A product's price, with exceptions for dates and weekdays, for example +20% at weekends. Base prices are live; exceptions are simulated and change the booking page. ${sim}</p></div>${C.pricePlans.map(card).join('')}`;
+}
+
+function secStorefronts() {
+  if (UI.id && find('storefronts', UI.id)) return storefrontDetail(find('storefronts', UI.id));
+  const rows = C.storefronts.map(s => `<tr class="click" data-act="open" data-v="${s.id}"><td><b>${esc(s.name)}</b></td><td>${esc(LABEL.channel[s.channel])}</td><td>${esc(LABEL.access[s.access])}</td><td>${stateChip(s.state)}</td><td>${s.listings.length}</td><td>${esc(LABEL.checkoutMode[s.checkoutMode])}</td></tr>`).join('');
+  return `<div><h2>Storefronts</h2><p class="lead">Each shop a guest can buy from. A storefront lists products, groups them into collections and sets who may enter, how guests pay and whether codes are taken. ${sim}</p></div>
+  <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>Storefront</th><th>Channel</th><th>Who can buy</th><th>State</th><th>Listings</th><th>Basket</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  <div class="note">In this prototype the booking page is the Website storefront, and its groups shop is "Schools and groups".</div>`;
+}
+function storefrontDetail(s) {
+  const b = `storefronts|${s.id}|`;
+  const cols = s.collections.map((c, ci) => `<div class="sub"><div class="row"><label class="f" style="flex:1 1 200px">Collection${inp(b + `collections.${ci}.name`, c.name)}</label><div style="padding-bottom:8px">${sw(b + `collections.${ci}.show`, !c.hidden, 'Shown')}</div></div>
+  ${c.placements.map((pl, pi) => `<div class="row" style="align-items:center"><span style="flex:1 1 200px">${esc(pname(pl.productId))}</span>${pick(b + `collections.${ci}.placements.${pi}.placement`, LABEL.placement, pl.placement)}</div>`).join('') || '<span class="empty">Nothing placed.</span>'}</div>`).join('');
+  return `<button class="back" data-act="close">‹ All storefronts</button>
+  <div><h2>${esc(s.name)} ${stateChip(s.state)} ${sim}</h2></div>
+  <div class="card"><div class="row"><span class="seg"><button data-act="sfstate" data-v="live" class="${s.state === 'live' ? 'on' : ''}">Live</button><button data-act="sfstate" data-v="off" class="${s.state === 'off' ? 'on' : ''}">Off</button></span>
+  <label class="f">Name${inp(b + 'name', s.name)}</label><label class="f">Channel${pick(b + 'channel', LABEL.channel, s.channel)}</label></div>
+  <div class="row"><label class="f">Who can buy${pick(b + 'access', LABEL.access, s.access)}</label>${s.access === 'code' || s.access === 'link' ? `<label class="f">${s.access === 'code' ? 'Access code' : 'Link key'}${inp(b + 'accessKey', s.accessKey)}</label>` : ''}<label class="f">Basket${pick(b + 'checkoutMode', LABEL.checkoutMode, s.checkoutMode)}</label></div>
+  <div class="row">${sw(b + 'payAtVenue', s.payAtVenue === 'allowed', 'Guests may pay at the park')}${sw(b + 'discountCodes', s.discountCodes === 'accepted', 'Takes discount and voucher codes')}</div></div>
+  <div class="card"><h3>Listings</h3><div class="note">Only listed products can be sold here.</div>${many(b + 'listings', products(), s.listings)}</div>
+  <div class="card"><h3>Collections</h3><div class="note">How listed products are grouped and placed. A hidden collection hides what is in it.</div>${cols}</div>
+  ${s.checkoutMode === 'group' ? `<div class="card"><h3>Group rule ${sim}</h3><div class="row"><label class="f">One teacher free per … pupils<input type="number" min="1" data-b="extras||teacherFreePer" data-t="num" value="${C.extras.teacherFreePer}"></label></div><div class="note">Not part of the new catalogue's structure; kept so the groups shop works as it does today.</div></div>` : ''}`;
+}
+
+function secDiscounts() {
+  const rows = C.discounts.map(d => { const b = `discounts|${d.id}|`; return `<tr><td><b>${esc(d.code)}</b></td><td>${esc(d.value)}% off</td><td>Whole basket</td><td>${inp(b + 'validFrom', d.validFrom, 'date')}</td><td>${inp(b + 'validTo', d.validTo, 'date')}</td><td>${stateChip(d.state === 'active' ? 'active' : 'archived').replace('Archived', 'Ended')}</td><td>${d.state === 'active' ? `<button class="btn sm danger" data-act="enddisc" data-v="${d.id}">End</button>` : ''}</td></tr>`; }).join('');
+  return `<div><h2>Discounts</h2><p class="lead">A code that takes a share off the basket, on storefronts that take codes. Ending a discount stops its code. Gift vouchers are products of the kind "Gift voucher". ${sim}</p></div>
+  <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>Code</th><th>Takes off</th><th>Covers</th><th>From</th><th>To</th><th>State</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="empty">No discounts.</td></tr>'}</tbody></table></div></div>
+  <div class="card"><h3>New discount</h3><div class="row"><label class="f">Code<input id="dcode" placeholder="SPRING20" style="text-transform:uppercase"></label><label class="f">Percent off<input id="dpct" type="number" min="1" max="100" value="20"></label><label class="f">Until<input id="dto" type="date" value="${plus(90)}"></label><button class="btn pri" data-act="newdisc">Create</button></div><div id="dmsg"></div></div>`;
+}
+
+// ---------- Is it for sale? each check in order, then how the price is made ----------
 async function runCheck() {
-  const p = PRODUCTS.find(x => x.name === UI.chk.p), d = UI.chk.d; if (!p || !d) return;
-  const out = [];
-  const push = (ok, t) => out.push({ ok, t });
-  push(!C.hidden.includes(p.name), C.hidden.includes(p.name) ? 'Switched off in Products (control panel).' : 'Switched on in Products.');
-  const past = d < TODAY || (EARLIEST && d < EARLIEST);
-  push(!past, past ? 'Online booking for this day has closed.' : 'The day is still bookable online.');
-  const v = AV[p.id]?.[d];
-  if (!v) push(false, 'Not on sale for this day: outside the product\'s dates.');
-  else if (CLOSED[p.id]?.has(d)) push(false, 'The park or this product is closed on this day.');
-  else push(!!v.available, v.available ? 'Open on this day.' : 'Not available on this day.');
-  if (v && v.available) {
-    const slots = ((v.timeslots || [])[0] || []);
-    UI.chkOut = '<div class="note">Checking times and places…</div>'; render();
-    const ask = slots.length ? slots : [{ startTime: null }];
-    const res = await Promise.all(ask.map(async s => {
-      const st = s.startTime ? s.startTime.slice(0, 5) : null;
-      const ts = st ? `&time_slot_start=${st}${s.endTime ? '&time_slot_end=' + s.endTime.slice(0, 5) : ''}` : '';
-      const a = await getJSON(`/widget/${SLUG}/articles/?event_date=${d}&language=en&cookie=cpcheck&list=${p.id}${ts}&type=ARTICLES`).catch(() => ({}));
-      const av = (a.availability || []).map(g => g.availability), left = av.length ? Math.min(...av) : null;
-      const now = new Date(), cut = st && d === TODAY && (+st.slice(0, 2) * 60 + +st.slice(3, 5)) - C.cutoffMin <= now.getHours() * 60 + now.getMinutes();
-      return { st, left, n: (a.articles || []).length, cut, price: (a.articles || []).map(x => Number(x.price)) };
-    }));
-    res.forEach(r => push(r.n > 0 && r.left !== 0 && !r.cut, `${r.st || 'All day'}: ${!r.n ? 'no ticket on sale' : r.cut ? `online sales closed (${C.cutoffMin} min before start)` : r.left === 0 ? 'full' : (r.left == null ? 'open' : r.left + ' places left')}${r.price.length ? ' · ' + r.price.map(money).join(', ') : ''}`));
-  }
-  const sellable = out.every(x => x.ok) || (out.slice(0, 3).every(x => x.ok) && out.slice(3).some(x => x.ok));
-  UI.chkOut = `<div class="${sellable ? 'ok' : 'why'}"><b>${sellable ? 'Bookable' : 'Not bookable'}</b>: ${esc(p.name)} on ${long(d)}.</div><div>${out.map(x => `<div class="reason"><span class="${x.ok ? 'dotg' : 'dotr'}" aria-hidden="true"></span><span>${esc(x.t)}</span></div>`).join('')}</div>`;
+  const sf = find('storefronts', UI.chk.sf), p = prod(UI.chk.p), d = UI.chk.d; if (!sf || !p || !d) return;
+  const S = BP.project(C), out = [];
+  const add = (state, t, n = '', slot = false) => out.push({ state, t, n, slot });
+  const listed = sf.listings.includes(p.id);
+  add(listed ? 'g' : 'r', 'Listed on this storefront', listed ? '' : `Add it under Storefronts › ${sf.name} › Listings.`);
+  add(sf.state === 'live' ? 'g' : 'r', 'Storefront is live', sf.state === 'live' ? '' : 'Switch the storefront on.');
+  if (sf.access !== 'public') add('n', 'Who can buy', LABEL.access[sf.access] + (sf.accessKey ? `: ${sf.accessKey}` : ''));
+  add(p.state === 'active' ? 'g' : 'r', 'Product is active', p.state === 'active' ? '' : `It is ${LABEL.state[p.state].toLowerCase()}.`);
+  const hid = sf.collections.find(c => c.hidden && c.placements.some(x => x.productId === p.id));
+  if (hid) add('r', 'Shown in a collection', `"${hid.name}" is hidden.`);
+  const w = p.salesWindow, n = BP.days(TODAY, d);
+  const winBad = d < TODAY || (w.noticeDays && n < w.noticeDays) || (w.horizonDays && n > w.horizonDays);
+  add(winBad ? 'r' : 'g', 'Inside the sales window', d < TODAY ? 'The day has passed.' : w.noticeDays && n < w.noticeDays ? `Must be booked ${w.noticeDays} days ahead.` : w.horizonDays && n > w.horizonDays ? `Only on sale ${w.horizonDays} days ahead.` : 'No limit on how early or late.');
+  const season = C.seasons.find(s => s.role === 'main' && s.state !== 'removed' && s.productIds.includes(p.id) && d >= s.dateFrom && d <= s.dateTo);
+  const deny = p.validity.find(v => !v.valid && d >= v.dateFrom && d <= v.dateTo);
+  add(season && !deny ? 'g' : 'r', 'Valid on this day', !season ? 'No main season includes this product on this day.' : deny ? `Closed by a validity exception (${shortD(deny.dateFrom)} to ${shortD(deny.dateTo)}).` : `In "${season.name}", open ${season.openingHours || 'all day'}.`);
+  if (!p.live) { add('n', 'Times, places and prices', 'A simulated product: nothing live to check.'); return show(out, p, d, []); }
+  const v = LIVE.av[p.id]?.[d];
+  const closed = !v || !v.available || LIVE.closed[p.id]?.has(d) || (LIVE.earliest && d < LIVE.earliest);
+  add(closed ? 'r' : 'g', 'Open in the live shop', closed ? (!v ? 'Not on sale for this day in the live shop.' : 'The live shop has this day closed.') : '');
+  if (closed) return show(out, p, d, []);
+  UI.chkOut = '<div class="note">Asking the live shop for times and places…</div>'; render();
+  const slots = ((v.timeslots || [])[0] || []), ask = slots.length ? slots : [{ startTime: null }];
+  const res = await Promise.all(ask.map(async s => {
+    const st = s.startTime ? s.startTime.slice(0, 5) : null;
+    const ts = st ? `&time_slot_start=${st}${s.endTime ? '&time_slot_end=' + s.endTime.slice(0, 5) : ''}` : '';
+    const a = await getJSON(`/widget/${SLUG}/articles/?event_date=${d}&language=en&cookie=cpcheck&list=${p.id}${ts}&type=ARTICLES`).catch(() => ({}));
+    const av = (a.availability || []).map(g => g.availability);
+    const left = BP.capFor(S, p.name, d, av.length ? Math.min(...av) : null);
+    const now = new Date(), cm = S.cutoff[p.name] ?? S.cutoffMin;
+    const cut = st && d === TODAY && (+st.slice(0, 2) * 60 + +st.slice(3, 5)) - cm <= now.getHours() * 60 + now.getMinutes();
+    return { st, left, arts: (a.articles || []).filter(x => !/booking ?fee|service ?fee|transaction/i.test(x.name)), cut, cm };
+  }));
+  res.forEach(r => add(!r.arts.length || r.cut || r.left === 0 ? 'r' : 'g', (r.st || 'All day') + ' slot', !r.arts.length ? 'No price: no ticket type on sale.' : r.cut ? `Past the cut-off (${r.cm} minutes before the start).` : r.left === 0 ? 'No places left.' : r.left == null ? 'Open.' : `${r.left} places left.`, true));
+  show(out, p, d, res.find(r => r.arts.length)?.arts || []);
+}
+function show(out, p, d, arts) {
+  const main = out.filter(x => x.state !== 'n' && !x.slot), slots = out.filter(x => x.slot);
+  const ok = main.every(x => x.state === 'g') && (!slots.length || slots.some(x => x.state === 'g'));
+  const code = UI.chk.code.trim().toUpperCase(), disc = C.discounts.find(x => x.code.toUpperCase() === code);
+  const sf = find('storefronts', UI.chk.sf), plan = C.pricePlans.find(pl => pl.productId === p.id) || { exceptions: [] };
+  const base = p.live ? arts.map(a => ({ name: a.name, price: Number(a.price) })) : p.variants.map(v => ({ name: v.name, price: Number(v.price) }));
+  const trace = base.map(a => {
+    const lines = [`Base ${money(a.price)}`]; let pr = a.price;
+    for (const x of plan.exceptions) {
+      const hit = (!x.dateFrom || d >= x.dateFrom) && (!x.dateTo || d <= x.dateTo) && (!(x.weekdays || []).length || x.weekdays.includes(BP.wd(d)));
+      const lab = `${LABEL.adj[x.type].toLowerCase()} ${x.value}`;
+      if (!hit) { lines.push(`exception ${lab}: not on this day`); continue; }
+      const nv = BP.priceFor({ priceAdj: { x: [x] } }, 'x', d, pr); lines.push(`exception ${lab} → ${money(nv)}`); pr = nv;
+    }
+    if (code) {
+      if (sf.discountCodes !== 'accepted') lines.push(`code ${code}: this storefront takes no codes`);
+      else if (!disc) lines.push(`code ${code}: no such discount`);
+      else if (disc.state !== 'active') lines.push(`code ${code}: ended`);
+      else if ((disc.validFrom && d < disc.validFrom) || (disc.validTo && d > disc.validTo)) lines.push(`code ${code}: not valid on this day`);
+      else { const nv = Math.round(pr * (1 - Number(disc.value) / 100) * 100) / 100; lines.push(`code ${code} −${disc.value}% → ${money(nv)}`); pr = nv; }
+    }
+    return `<div class="check"><span class="d n">£</span><span><b>${esc(a.name)}: ${money(pr)}</b><span class="note">${esc(lines.join(' · '))}</span></span></div>`;
+  }).join('');
+  UI.chkOut = `<div class="${ok ? 'ok' : 'why'}"><b>${ok ? 'For sale' : 'Not for sale'}</b>: ${esc(p.name)} on ${long(d)}, ${esc(sf.name)}.</div>
+  <div>${out.map(x => `<div class="check"><span class="d ${x.state}">${x.state === 'g' ? '✓' : x.state === 'r' ? '✕' : 'i'}</span><span><b>${esc(x.t)}</b>${x.n ? `<span class="note">${esc(x.n)}</span>` : ''}</span></div>`).join('')}</div>
+  ${trace ? `<h3>How the price is made</h3><div>${trace}</div>` : ''}`;
   render();
 }
 function secCheck() {
-  return `<div><h2>Why can’t this be booked?</h2><p class="lead">Pick a product and a day. You get every check the booking page makes, in order, with live times and places, so you can see exactly what stops a sale. ${liveTag}</p></div>
-  <div class="card"><div class="row"><label class="field">Product<select id="chkp">${names().map(n => `<option ${n === UI.chk.p ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
-  <label class="field">Day<input id="chkd" type="date" value="${UI.chk.d}"></label><button class="btn pri" data-act="check" style="align-self:flex-end">Check</button></div>${UI.chkOut}</div>`;
+  return `<div><h2>Is it for sale?</h2><p class="lead">Pick a storefront, a product and a day. You get each check the shop makes, in order, with live times and places where they exist, then how each ticket type's price is made. Add a code to see what it does.</p></div>
+  <div class="card"><div class="row"><label class="f">Storefront<select id="chksf">${C.storefronts.map(s => `<option value="${s.id}" ${s.id === UI.chk.sf ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
+  <label class="f">Product<select id="chkp">${C.products.map(p => `<option value="${p.id}" ${p.id === UI.chk.p ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>
+  <label class="f">Day<input id="chkd" type="date" value="${UI.chk.d}"></label><label class="f">Code (optional)<input id="chkc" value="${esc(UI.chk.code)}" placeholder="WINTER10"></label>
+  <button class="btn pri" data-act="check">Check</button></div>${UI.chkOut}</div>`;
 }
 
+// ---------- render and events ----------
 function render() {
-  document.getElementById('nav').innerHTML = SECS.map(([g, items]) => `<div class="grp">${g}</div>${items.map(([k, n]) => `<button class="${UI.sec === k ? 'on' : ''}" data-act="sec" data-v="${k}" ${UI.sec === k ? 'aria-current="page"' : ''}>${n}</button>`).join('')}`).join('');
-  const f = { overview: secOverview, products: secProducts, bundle: secBundle, codes: secCodes, pass: secPass, groups: secGroups, rules: secRules, check: secCheck }[UI.sec];
-  const focus = document.activeElement; const fa = focus && focus.dataset ? [focus.dataset.act, focus.dataset.i, focus.dataset.j, focus.dataset.k].join('|') : null;
+  document.getElementById('nav').innerHTML = SECS.map(([g, items]) => `${g ? `<div class="grp">${g}</div>` : ''}${items.map(([k, n, c]) => `<button class="${UI.sec === k ? 'on' : ''}" data-act="sec" data-v="${k}" ${UI.sec === k ? 'aria-current="page"' : ''}>${n}${c ? `<small>${c()}</small>` : ''}</button>`).join('')}`).join('');
+  const f = { overview: secOverview, products: secProducts, options: secOptions, seasons: secSeasons, schedules: secSchedules, capacity: secCapacity, prices: secPrices, storefronts: secStorefronts, discounts: secDiscounts, check: secCheck }[UI.sec];
   document.getElementById('app').innerHTML = f();
-  if (fa && focus.tagName === 'INPUT' && focus.type !== 'checkbox') { const el = [...document.querySelectorAll('input[data-act]')].find(e => [e.dataset.act, e.dataset.i, e.dataset.j, e.dataset.k].join('|') === fa); if (el) { el.focus(); const v = el.value; if (el.type !== 'number') { el.value = ''; el.value = v; } } }
 }
-
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
-  const a = t.dataset.act, i = Number(t.dataset.i), p = PRODUCTS[i], ed = PRODUCTS[UI.edit];
-  if (a === 'sec') { UI.sec = t.dataset.v; UI.edit = null; scrollTo(0, 0); }
-  else if (a === 'reset') { BP.reset(); C = BP.load(); save('Back to the example settings.'); BP.reset(); }
-  else if (a === 'edit') UI.edit = UI.edit === i ? null : i;
-  else if (a === 'close') UI.edit = null;
-  else if (a === 'onew') { C.options[ed.name] = { title: 'Choose an option', required: true, choices: [{ id: 'c1', name: 'Standard', add: 0 }, { id: 'c2', name: 'Premium', add: 5 }] }; save(); }
-  else if (a === 'odel') { delete C.options[ed.name]; save(); }
-  else if (a === 'chnew') { const o = C.options[ed.name]; o.choices.push({ id: 'c' + Date.now(), name: 'New choice', add: 0 }); save(); }
-  else if (a === 'chdel') { C.options[ed.name].choices.splice(Number(t.dataset.j), 1); save(); }
-  else if (a === 'anew') { C.addon[ed.name] = { name: 'Add-on', price: 2 }; save(); }
-  else if (a === 'adel') { delete C.addon[ed.name]; save(); }
-  else if (a === 'cdel') { delete C.codes[t.dataset.v]; save(); }
-  else if (a === 'cadd') {
-    const code = document.getElementById('ncode').value.trim().toUpperCase().replace(/\s+/g, ''), kind = document.getElementById('nkind').value;
-    const msg = m => { document.getElementById('cmsg').innerHTML = `<div class="why">${m}</div>`; };
-    if (!/^[A-Z0-9-]{3,20}$/.test(code)) return msg('Use 3 to 20 letters, numbers or dashes.');
-    if (C.codes[code]) return msg('That code already exists.');
-    C.codes[code] = kind === 'gift' ? { kind, covers: document.getElementById('ncov').value } : { kind, pct: Math.min(100, Math.max(1, Number(document.getElementById('npct').value) || 10)) };
-    save();
+  const a = t.dataset.act, v = t.dataset.v, i = Number(t.dataset.i), cur = UI.sec === 'products' ? prod(UI.id) : null;
+  if (a === 'sec') { UI.sec = v; UI.id = null; UI.chkOut = ''; scrollTo(0, 0); }
+  else if (a === 'open') { UI.id = v; scrollTo(0, 0); }
+  else if (a === 'close') UI.id = null;
+  else if (a === 'reset') { BP.reset(); C = seed(SEEDINFO); refreshLive(); UI.id = null; toast('Back to the example set-up.'); }
+  else if (a === 'newprod') {
+    const name = document.getElementById('newname').value.trim(); if (!name) return toast('Give the product a name.');
+    const id = uid('p_'); C.products.push(newProduct(id, name, { kind: document.getElementById('newkind').value, state: 'draft', variants: [{ id: uid('v_'), name: 'Adult', price: '10.00' }] }));
+    C.pricePlans.push({ id: uid('plan_'), productId: id, strategy: 'fixed', exceptions: [] }); UI.id = id; save('Draft product created.');
   }
-  else if (a === 'check') { UI.chk = { p: document.getElementById('chkp').value, d: document.getElementById('chkd').value }; runCheck(); return; }
+  else if (a === 'pstate') { cur.state = v; save(); }
+  else if (a === 'addvar') { cur.variants.push({ id: uid('v_'), name: 'Child', price: '5.00' }); save(); }
+  else if (a === 'delvar') { cur.variants.splice(i, 1); save(); }
+  else if (a === 'addval') { cur.validity.push({ id: uid('vx_'), dateFrom: plus(7), dateTo: plus(7), valid: false }); save(); }
+  else if (a === 'delval') { cur.validity.splice(i, 1); save(); }
+  else if (a === 'newog') { C.optionGroups.push({ id: uid('og_'), name: 'New question', display: 'dropdown', required: true, state: 'set', choices: [{ id: uid('c_'), name: 'Standard', price: '0.00' }, { id: uid('c_'), name: 'Premium', price: '5.00' }], productIds: [] }); save(); }
+  else if (a === 'archog') { const g = find('optionGroups', v); g.state = 'archived'; g.productIds = []; save('Archived and taken off its products.'); }
+  else if (a === 'addch') { find('optionGroups', v).choices.push({ id: uid('c_'), name: 'New choice', price: '0.00' }); save(); }
+  else if (a === 'delch') { find('optionGroups', v).choices.splice(i, 1); save(); }
+  else if (a === 'newseason') { C.seasons.push({ id: uid('season_'), name: 'New season', role: 'main', state: 'planned', dateFrom: plus(30), dateTo: plus(120), openingHours: '10:00-17:00', productIds: [] }); save(); }
+  else if (a === 'delseason') { find('seasons', v).state = 'removed'; save('Season removed.'); }
+  else if (a === 'addrule') { find('pools', v).rules.push({ capacity: 5, dateFrom: plus(1), dateTo: plus(30), weekdays: [] }); save(); }
+  else if (a === 'delrule') { find('pools', v).rules.splice(i, 1); save(); }
+  else if (a === 'addpx') { find('pricePlans', v).exceptions.push({ type: 'percentage', value: '20', dateFrom: '', dateTo: '', weekdays: ['saturday', 'sunday'] }); save(); }
+  else if (a === 'delpx') { find('pricePlans', v).exceptions.splice(i, 1); save(); }
+  else if (a === 'sfstate') { find('storefronts', UI.id).state = v; save(); }
+  else if (a === 'enddisc') { find('discounts', v).state = 'ended'; save('Discount ended. Its code no longer works.'); }
+  else if (a === 'newdisc') {
+    const code = document.getElementById('dcode').value.trim().toUpperCase().replace(/\s+/g, ''), m = x => { document.getElementById('dmsg').innerHTML = `<div class="why">${x}</div>`; };
+    if (!/^[A-Z0-9-]{3,20}$/.test(code)) return m('Use 3 to 20 letters, numbers or dashes.');
+    if (C.discounts.some(d => d.code === code && d.state === 'active')) return m('An active discount already has that code.');
+    C.discounts.push({ id: uid('disc_'), code, type: 'percentage', value: String(Math.min(100, Math.max(1, Number(document.getElementById('dpct').value) || 10))), covers: 'cart', validFrom: TODAY, validTo: document.getElementById('dto').value || '', state: 'active' }); save('Discount created.');
+  }
+  else if (a === 'check') { UI.chk = { sf: document.getElementById('chksf').value, p: document.getElementById('chkp').value, d: document.getElementById('chkd').value, code: document.getElementById('chkc').value }; runCheck(); return; }
   else return;
   render();
 });
 document.addEventListener('change', e => {
-  const t = e.target, a = t.dataset.act, i = Number(t.dataset.i), p = PRODUCTS[i], ed = PRODUCTS[UI.edit]; if (!a) return;
-  const num = (x, d = 0) => { const n = Number(x); return isFinite(n) && n >= 0 ? n : d; };
-  if (a === 'hide') { C.hidden = t.checked ? C.hidden.filter(n => n !== p.name) : [...C.hidden, p.name]; }
-  else if (a === 'limit') { const n = Math.round(num(t.value)); if (n) C.limit[p.name] = n; else delete C.limit[p.name]; }
-  else if (a === 'passinc') { C.passCovers = t.checked ? [...new Set([...C.passCovers, p.name])] : C.passCovers.filter(n => n !== p.name); }
-  else if (a === 'otitle') C.options[ed.name].title = t.value.trim() || 'Choose an option';
-  else if (a === 'oreq') C.options[ed.name].required = t.checked;
-  else if (a === 'chname') C.options[ed.name].choices[Number(t.dataset.j)].name = t.value.trim() || 'Choice';
-  else if (a === 'chadd') C.options[ed.name].choices[Number(t.dataset.j)].add = num(t.value);
-  else if (a === 'aname') C.addon[ed.name].name = t.value.trim() || 'Add-on';
-  else if (a === 'aprice') C.addon[ed.name].price = num(t.value);
-  else if (a === 'bon') C.bundle.on = t.checked;
-  else if (a === 'bname') C.bundle.name = t.value.trim() || 'Bundle';
-  else if (a === 'boff') C.bundle.off = Math.min(90, num(t.value)) / 100;
-  else if (a === 'bpart') C.bundle.parts = t.checked ? [...new Set([...C.bundle.parts, p.name])] : C.bundle.parts.filter(n => n !== p.name);
-  else if (a === 'con') C.codesOn = t.checked;
-  else if (a === 'pon') C.passOn = t.checked;
-  else if (a === 'gon') C.group.on = t.checked;
-  else if (a === 'gcode') C.group.code = (t.value.trim().toUpperCase() || 'SCHOOL24');
-  else if (a === 'gnum') { const k = t.dataset.k; C.group[k] = k === 'per' || k === 'min' ? Math.max(1, Math.round(num(t.value, 1))) : num(t.value); }
-  else if (a === 'venue') C.payAtVenue = t.checked;
-  else if (a === 'cut') C.cutoffMin = Math.round(num(t.value));
-  else if (a === 'mon') C.moveOn = t.checked;
-  else if (a === 'mhours') C.moveHours = Math.round(num(t.value));
-  else if (a === 'mfee') C.moveFee = num(t.value);
-  else return;
-  save(); render();
+  const t = e.target;
+  if (t.dataset.m) {
+    const [col, id, path] = t.dataset.m.split('|');
+    if (path === '@groups') { const g = find('optionGroups', t.value); g.productIds = t.checked ? [...new Set([...g.productIds, id])] : g.productIds.filter(x => x !== id); }
+    else { const o = find(col, id), arr = getPath(o, path) || []; setPath(o, path, t.checked ? [...new Set([...arr, t.value])] : arr.filter(x => x !== t.value)); }
+    save(); render(); return;
+  }
+  if (!t.dataset.b) return;
+  const [col, id, path] = t.dataset.b.split('|');
+  let v = t.dataset.t === 'bool' ? t.checked : t.dataset.t === 'num' ? (t.value === '' ? null : Number(t.value)) : t.value;
+  if (col === 'extras') { C.extras[path] = Math.max(1, Math.round(v || 1)); save(); render(); return; }
+  const o = find(col, id);
+  if (/(price|feeAmount)$/.test(path) && v != null) v = Math.max(0, v).toFixed(2);
+  if (/value$/.test(path) && v != null) v = String(v);
+  if (path.endsWith('.valid')) v = v === 'true';
+  if (path === 'payAtVenue') v = v ? 'allowed' : 'not_allowed';
+  if (path === 'discountCodes') v = v ? 'accepted' : 'not_accepted';
+  if (path === 'accessKey' || path === 'exampleCode') v = v.trim().toUpperCase();
+  if (path === 'redeemableFor' || path === 'visitBookingFor') v = v || null;
+  if (/collections\.\d+\.show$/.test(path)) { setPath(o, path.replace(/show$/, 'hidden'), !v); save(); render(); return; }
+  if (/name$/.test(path) && !String(v).trim()) return render();
+  setPath(o, path, v); save(); render();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'ncode') document.querySelector('[data-act="cadd"]').click(); });
 boot().catch(e => { document.getElementById('app').innerHTML = `<div class="card">The park's products could not load (${esc(e.message)}). Try again in a moment.</div>`; });
 </script>
 </body>
